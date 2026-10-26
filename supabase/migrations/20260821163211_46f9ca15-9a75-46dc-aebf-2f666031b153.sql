@@ -1,0 +1,1 @@
+DELETE FROM public.pc_gallery_items WHERE id IN ('ae3cf966-37a6-47d4-b818-10a5b17668c1','0bab1b5c-2864-4e03-bcca-fc8c15fe0eda') OR (coalesce(trim(title),'')='' AND coalesce(trim(body),'')='');

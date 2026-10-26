@@ -1,0 +1,406 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---- Marina Helou — fontes da marca ---- */
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/d9c31432-ece7-43f0-aca6-2372dbe9246a/FinancierDisplay-Light.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/d96839dc-eb98-4088-885a-a504c80861ae/FinancierDisplay-LightItalic.woff2") format("woff2");
+  font-weight: 300; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/f9d0e6e8-75d5-4fff-a1e1-de63b797b756/FinancierDisplay-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/fee488bd-6441-41e7-bdd9-b34462dd40aa/FinancierDisplay-RegularItalic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/e8aeaffe-c1e0-484b-9fc1-fcc768d47b0c/FinancierDisplay-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/f8a53556-6c64-49e7-b7eb-bf99915d71b5/FinancierDisplay-MediumItalic.woff2") format("woff2");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/a360719e-ab6e-4567-8e6c-7883571b02e7/FinancierDisplay-Bold.woff2") format("woff2");
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/30a30590-928f-4078-a3e4-44bca2fab690/FinancierDisplay-BoldItalic.woff2") format("woff2");
+  font-weight: 600 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/5ad86131-f861-4eda-8519-c10d1f63e8ec/FinancierDisplay-Black.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Display";
+  src: url("/__l5e/assets-v1/a976467a-980e-4925-923e-a0fc5cf8419d/FinancierDisplay-BlackItalic.woff2") format("woff2");
+  font-weight: 900; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("/__l5e/assets-v1/74432e42-4913-4592-b23e-469607d2f7bf/FinancierText-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("/__l5e/assets-v1/7e563a49-b331-46e4-89ff-935b385eac7d/FinancierText-Italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("/__l5e/assets-v1/9b14c6f2-535e-4ca2-bc40-66a001b0eb2d/FinancierText-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("/__l5e/assets-v1/dee56fb3-c310-450e-85d3-095c593ddf5c/FinancierText-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Trade Gothic Cond";
+  src: url("/__l5e/assets-v1/b3b2d1bc-8221-4ccc-b776-04e81eb4540b/TradeGothicCond-BoldItalic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-olive: var(--olive);
+  --color-olive-soft: var(--olive-soft);
+  --color-brick: var(--brick);
+  --color-salmon: var(--salmon);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-olive-deep: var(--olive-deep);
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-lime: var(--lime);
+  --color-navy: var(--navy);
+  --color-wine: var(--wine);
+  --color-ink: var(--ink);
+
+
+  --shadow-soft: 0 1px 2px oklch(0.3 0.05 100 / 0.04), 0 8px 24px -12px oklch(0.3 0.05 100 / 0.14);
+  --shadow-lift: 0 2px 4px oklch(0.3 0.05 100 / 0.05), 0 24px 48px -20px oklch(0.3 0.05 100 / 0.22);
+
+  /* Financier Display licenciada (latino completo, com acentos) nos títulos. */
+  --font-serif: "Financier Display", ui-serif, Georgia, serif;
+  --font-text: "Newsreader", ui-serif, Georgia, serif;
+  --font-cond: "Trade Gothic Cond", "Newsreader", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+:root {
+  --radius: 1rem;
+
+  /* ---- Paleta oficial Marina Helou ----
+     laranja #ee7e2b · vinho #801a17 · rosa #eda5c2 · preto #2d2d2d
+     oliva #46571f · verde-limão #c3c45e · creme #fff5d2 · azul #183a71 */
+  --cream: oklch(0.969 0.047 94);
+  --cream-deep: oklch(0.937 0.056 94);
+  --olive: oklch(0.429 0.083 124);
+  --olive-deep: oklch(0.3 0.06 124);
+  --olive-soft: oklch(0.799 0.125 109);
+  --lime: oklch(0.799 0.125 109);
+  --terracotta: oklch(0.707 0.164 52);
+  --brick: oklch(0.394 0.138 27);
+  --wine: oklch(0.394 0.138 27);
+  --salmon: oklch(0.799 0.092 353);
+  --navy: oklch(0.356 0.103 260);
+  --ink: oklch(0.297 0 90);
+  --sand: oklch(0.9 0.085 105);
+
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--terracotta);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: var(--olive);
+  --secondary-foreground: oklch(0.98 0.03 94);
+
+  --muted: oklch(0.94 0.045 94);
+  --muted-foreground: oklch(0.46 0.02 110);
+
+  --accent: var(--lime);
+  --accent-foreground: var(--olive-deep);
+
+  --destructive: var(--wine);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(0.88 0.04 94);
+  --input: oklch(0.88 0.04 94);
+  --ring: var(--terracotta);
+}
+
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  h1 em, h2 em, h3 em {
+    font-style: italic;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility container-tight {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--brick);
+  font-family: var(--font-cond), var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* rótulo de seção: estrela + texto + fio que se estende */
+@utility section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brick);
+  font-family: var(--font-cond), var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, currentColor 40%, transparent),
+      transparent
+    );
+  }
+}
+
+
+@utility card-soft {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.9rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  &:hover { transform: translateY(-2px); opacity: 0.95; }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  color: var(--olive);
+  padding: 0.85rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  &:hover { border-color: var(--olive-soft); background-color: var(--cream-deep); }
+}
+
+/* Botão compacto em oliva — substitui o antigo dourado (fora da paleta). */
+@utility btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background-color: var(--olive);
+  color: oklch(0.98 0.02 96);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  &:hover { transform: translateY(-1px); opacity: 0.95; }
+}
+
+/* ---- Faixas de seção (layout de impresso) ---- */
+@utility band-cream {
+  background-color: var(--cream);
+  color: var(--foreground);
+}
+
+@utility band-sand {
+  background-color: var(--sand);
+  color: var(--olive-deep);
+}
+
+@utility band-olive {
+  background-color: var(--olive);
+  color: oklch(0.97 0.02 96);
+}
+
+@utility band-olive-deep {
+  background-color: var(--olive-deep);
+  color: oklch(0.97 0.02 96);
+}
+
+@utility band-terracotta {
+  background-color: var(--terracotta);
+  color: oklch(0.98 0.015 60);
+}
+
+@utility band-salmon {
+  background-color: var(--salmon);
+  color: var(--wine);
+}
+
+@utility band-lime {
+  background-color: var(--lime);
+  color: var(--olive-deep);
+}
+
+@utility band-wine {
+  background-color: var(--wine);
+  color: oklch(0.97 0.03 90);
+}
+
+@utility band-navy {
+  background-color: var(--navy);
+  color: oklch(0.97 0.02 94);
+}
+
+@utility band-ink {
+  background-color: var(--ink);
+  color: oklch(0.97 0.03 94);
+}
+
+/* Cabeçalhos dentro de faixas escuras herdam a cor da faixa. */
+.band-olive h1, .band-olive h2, .band-olive h3,
+.band-olive-deep h1, .band-olive-deep h2, .band-olive-deep h3,
+.band-wine h1, .band-wine h2, .band-wine h3,
+.band-navy h1, .band-navy h2, .band-navy h3,
+.band-ink h1, .band-ink h2, .band-ink h3,
+.band-lime h1, .band-lime h2, .band-lime h3,
+.band-salmon h1, .band-salmon h2, .band-salmon h3,
+.band-terracotta h1, .band-terracotta h2, .band-terracotta h3 {
+  color: inherit;
+}
+.band-olive h1 em, .band-olive h2 em, .band-olive h3 em,
+.band-olive-deep h1 em, .band-olive-deep h2 em, .band-olive-deep h3 em,
+.band-navy h1 em, .band-navy h2 em, .band-navy h3 em,
+.band-ink h1 em, .band-ink h2 em, .band-ink h3 em {
+  color: var(--lime);
+}
+.band-wine h1 em, .band-wine h2 em, .band-wine h3 em {
+  color: var(--salmon);
+}
+.band-lime h1 em, .band-lime h2 em, .band-lime h3 em,
+.band-salmon h1 em, .band-salmon h2 em, .band-salmon h3 em {
+  color: var(--wine);
+}
+.band-terracotta h1 em, .band-terracotta h2 em, .band-terracotta h3 em {
+  color: oklch(0.98 0.03 94);
+}
+
+
+/* Rótulos de seção dentro de faixas escuras */
+.band-olive .section-label,
+.band-olive-deep .section-label,
+.band-navy .section-label,
+.band-ink .section-label,
+.band-wine .section-label {
+  color: var(--lime);
+}
+.band-terracotta .section-label {
+  color: oklch(0.98 0.03 94);
+}
