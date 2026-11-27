@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CasayiayiaRouteImport } from './routes/casayiayia'
+import { Route as EcoliRouteImport } from './routes/ecoli'
 import { Route as PrestacaoDeContasRouteImport } from './routes/prestacao-de-contas'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -45,6 +46,11 @@ const BlogRoute = BlogRouteImport.update({
 const CasayiayiaRoute = CasayiayiaRouteImport.update({
   id: '/casayiayia',
   path: '/casayiayia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcoliRoute = EcoliRouteImport.update({
+  id: '/ecoli',
+  path: '/ecoli',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrestacaoDeContasRoute = PrestacaoDeContasRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/casayiayia': typeof CasayiayiaRoute
+  '/ecoli': typeof EcoliRoute
   '/prestacao-de-contas': typeof PrestacaoDeContasRoute
   '/sobre': typeof SobreRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/casayiayia': typeof CasayiayiaRoute
+  '/ecoli': typeof EcoliRoute
   '/prestacao-de-contas': typeof PrestacaoDeContasRoute
   '/sobre': typeof SobreRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/casayiayia': typeof CasayiayiaRoute
+  '/ecoli': typeof EcoliRoute
   '/prestacao-de-contas': typeof PrestacaoDeContasRoute
   '/sobre': typeof SobreRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/casayiayia'
+    | '/ecoli'
     | '/prestacao-de-contas'
     | '/sobre'
     | '/admin'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/casayiayia'
+    | '/ecoli'
     | '/prestacao-de-contas'
     | '/sobre'
     | '/admin'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/casayiayia'
+    | '/ecoli'
     | '/prestacao-de-contas'
     | '/sobre'
     | '/_authenticated/admin'
@@ -185,6 +197,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRouteWithChildren
   CasayiayiaRoute: typeof CasayiayiaRoute
+  EcoliRoute: typeof EcoliRoute
   PrestacaoDeContasRoute: typeof PrestacaoDeContasRoute
   SobreRoute: typeof SobreRoute
   EncontromarinasSplatRoute: typeof EncontromarinasSplatRoute
@@ -226,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/casayiayia'
       fullPath: '/casayiayia'
       preLoaderRoute: typeof CasayiayiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecoli': {
+      id: '/ecoli'
+      path: '/ecoli'
+      fullPath: '/ecoli'
+      preLoaderRoute: typeof EcoliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prestacao-de-contas': {
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRouteWithChildren,
   CasayiayiaRoute: CasayiayiaRoute,
+  EcoliRoute: EcoliRoute,
   PrestacaoDeContasRoute: PrestacaoDeContasRoute,
   SobreRoute: SobreRoute,
   EncontromarinasSplatRoute: EncontromarinasSplatRoute,

@@ -404,3 +404,93 @@
 .band-terracotta .section-label {
   color: oklch(0.98 0.03 94);
 }
+
+/* ---- Tabela responsiva e ordenável (/ecoli) ---- */
+.ecoli-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(760px, 82vh);
+  container-type: inline-size;
+}
+
+.ecoli-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  --label-2: "Data da coleta";
+  --label-3: "Ponto de coleta (endereço)";
+  --label-4: "Sistema / Zona";
+  --label-5: "Providência registrada";
+  --label-6: "Destaques";
+}
+
+.ecoli-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.ecoli-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 720px) {
+  .ecoli-table,
+  .ecoli-table thead,
+  .ecoli-table tbody,
+  .ecoli-table tr,
+  .ecoli-table th,
+  .ecoli-table td {
+    display: block;
+  }
+
+  .ecoli-table thead {
+    display: none;
+  }
+
+  .ecoli-table tbody tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .ecoli-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--cream-deep);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ecoli-table td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+  .ecoli-table td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 700;
+    color: var(--muted-foreground);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .ecoli-table td:nth-child(4)::before {
+    content: var(--label-4) ": ";
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+  .ecoli-table td:nth-child(5)::before {
+    content: var(--label-5) ": ";
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+  .ecoli-table td:nth-child(6)::before {
+    content: var(--label-6) ": ";
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+}
