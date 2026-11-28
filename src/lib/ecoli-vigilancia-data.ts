@@ -27,7 +27,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.23838,
+    "lng": -49.641705
   },
   {
     "id": 2,
@@ -46,7 +48,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.5991,
+    "lng": -47.877362
   },
   {
     "id": 3,
@@ -65,7 +69,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.438508,
+    "lng": -47.06233
   },
   {
     "id": 4,
@@ -84,7 +90,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.439462,
+    "lng": -47.065278
   },
   {
     "id": 5,
@@ -103,7 +111,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.393117,
+    "lng": -46.310252
   },
   {
     "id": 6,
@@ -122,7 +132,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "depois de setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.642096,
+    "lng": -50.431232
   },
   {
     "id": 7,
@@ -141,7 +153,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.470351,
+    "lng": -49.023428
   },
   {
     "id": 8,
@@ -160,7 +174,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.471901,
+    "lng": -49.025108
   },
   {
     "id": 9,
@@ -179,7 +195,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.469687,
+    "lng": -49.022429
   },
   {
     "id": 10,
@@ -198,7 +216,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.545914,
+    "lng": -46.888225
   },
   {
     "id": 11,
@@ -217,7 +237,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.547303,
+    "lng": -46.889458
   },
   {
     "id": 12,
@@ -236,7 +258,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.885936,
+    "lng": -48.444123
   },
   {
     "id": 13,
@@ -255,7 +279,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.914749,
+    "lng": -46.528149
   },
   {
     "id": 14,
@@ -274,7 +300,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.954409,
+    "lng": -46.542241
   },
   {
     "id": 15,
@@ -293,7 +321,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.917447,
+    "lng": -46.541438
   },
   {
     "id": 16,
@@ -312,7 +342,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.92352,
+    "lng": -46.537118
   },
   {
     "id": 17,
@@ -331,7 +363,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.938874,
+    "lng": -46.532664
   },
   {
     "id": 18,
@@ -350,7 +384,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.918097,
+    "lng": -46.558867
   },
   {
     "id": 19,
@@ -369,7 +405,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.80022,
+    "lng": -48.606677
   },
   {
     "id": 20,
@@ -388,7 +426,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.117996,
+    "lng": -45.710259
   },
   {
     "id": 21,
@@ -407,7 +447,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.867253,
+    "lng": -51.207828
   },
   {
     "id": 22,
@@ -426,7 +468,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.37563,
+    "lng": -46.722094
   },
   {
     "id": 23,
@@ -445,7 +489,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.352061,
+    "lng": -46.762157
   },
   {
     "id": 24,
@@ -464,7 +510,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.368248,
+    "lng": -46.740017
   },
   {
     "id": 25,
@@ -483,7 +531,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.369759,
+    "lng": -46.754008
   },
   {
     "id": 26,
@@ -502,7 +552,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -21.272756,
+    "lng": -47.302627
   },
   {
     "id": 27,
@@ -521,7 +573,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.201823,
+    "lng": -46.786389
   },
   {
     "id": 28,
@@ -540,7 +594,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.201823,
+    "lng": -46.786389
   },
   {
     "id": 29,
@@ -559,7 +615,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.201823,
+    "lng": -46.786389
   },
   {
     "id": 30,
@@ -578,7 +636,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.201823,
+    "lng": -46.786389
   },
   {
     "id": 31,
@@ -597,7 +657,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.011374,
+    "lng": -48.355657
   },
   {
     "id": 32,
@@ -616,7 +678,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.550116,
+    "lng": -46.830296
   },
   {
     "id": 33,
@@ -635,7 +699,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.553972,
+    "lng": -46.829654
   },
   {
     "id": 34,
@@ -654,7 +720,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.073422,
+    "lng": -49.913321
   },
   {
     "id": 35,
@@ -673,7 +741,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.514272,
+    "lng": -47.769052
   },
   {
     "id": 36,
@@ -692,7 +762,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.019254,
+    "lng": -48.000596
   },
   {
     "id": 37,
@@ -711,7 +783,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.012412,
+    "lng": -48.014997
   },
   {
     "id": 38,
@@ -730,7 +804,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.017651,
+    "lng": -48.011357
   },
   {
     "id": 39,
@@ -749,7 +825,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.000298,
+    "lng": -48.013112
   },
   {
     "id": 40,
@@ -768,7 +846,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.899046,
+    "lng": -46.433842
   },
   {
     "id": 41,
@@ -787,7 +867,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.112157,
+    "lng": -48.30892
   },
   {
     "id": 42,
@@ -806,7 +888,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.628,
+    "lng": -46.8262
   },
   {
     "id": 43,
@@ -825,7 +909,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.646083,
+    "lng": -46.848998
   },
   {
     "id": 44,
@@ -844,7 +930,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.648499,
+    "lng": -46.817861
   },
   {
     "id": 45,
@@ -863,7 +951,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.650528,
+    "lng": -46.800039
   },
   {
     "id": 46,
@@ -882,7 +972,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.680237,
+    "lng": -46.803734
   },
   {
     "id": 47,
@@ -901,7 +993,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.648643,
+    "lng": -46.85212
   },
   {
     "id": 48,
@@ -920,7 +1014,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.287043,
+    "lng": -50.404649
   },
   {
     "id": 49,
@@ -939,7 +1035,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.28759,
+    "lng": -50.405468
   },
   {
     "id": 50,
@@ -958,7 +1056,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.295475,
+    "lng": -50.244322
   },
   {
     "id": 51,
@@ -977,7 +1077,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.268982,
+    "lng": -50.236138
   },
   {
     "id": 52,
@@ -996,7 +1098,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.546363,
+    "lng": -46.361348
   },
   {
     "id": 53,
@@ -1015,7 +1119,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.544668,
+    "lng": -46.381267
   },
   {
     "id": 54,
@@ -1034,7 +1140,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.53048,
+    "lng": -46.364158
   },
   {
     "id": 55,
@@ -1053,7 +1161,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.281713,
+    "lng": -46.721589
   },
   {
     "id": 56,
@@ -1072,7 +1182,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.263213,
+    "lng": -46.740203
   },
   {
     "id": 57,
@@ -1091,7 +1203,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.525453,
+    "lng": -50.552952
   },
   {
     "id": 58,
@@ -1110,7 +1224,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.531089,
+    "lng": -50.558336
   },
   {
     "id": 59,
@@ -1129,7 +1245,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.385811,
+    "lng": -50.210658
   },
   {
     "id": 60,
@@ -1148,7 +1266,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.192599,
+    "lng": -48.535019
   },
   {
     "id": 61,
@@ -1167,7 +1287,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.4148,
+    "lng": -46.036584
   },
   {
     "id": 62,
@@ -1186,7 +1308,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.410393,
+    "lng": -46.025615
   },
   {
     "id": 63,
@@ -1205,7 +1329,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.388935,
+    "lng": -46.39882
   },
   {
     "id": 64,
@@ -1224,7 +1350,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.46629,
+    "lng": -46.531298
   },
   {
     "id": 65,
@@ -1243,7 +1371,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "depois de setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.440781,
+    "lng": -46.425097
   },
   {
     "id": 66,
@@ -1262,7 +1392,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.650081,
+    "lng": -50.677938
   },
   {
     "id": 67,
@@ -1281,7 +1413,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.873731,
+    "lng": -47.217621
   },
   {
     "id": 68,
@@ -1300,7 +1434,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.654256,
+    "lng": -47.224855
   },
   {
     "id": 69,
@@ -1319,7 +1455,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.665961,
+    "lng": -47.225746
   },
   {
     "id": 70,
@@ -1338,7 +1476,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.67989,
+    "lng": -47.207839
   },
   {
     "id": 71,
@@ -1357,7 +1497,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.448827,
+    "lng": -47.55698
   },
   {
     "id": 72,
@@ -1376,7 +1518,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.358882,
+    "lng": -47.683576
   },
   {
     "id": 73,
@@ -1395,7 +1539,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.341002,
+    "lng": -47.690262
   },
   {
     "id": 74,
@@ -1414,7 +1560,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.450386,
+    "lng": -47.546302
   },
   {
     "id": 75,
@@ -1433,7 +1581,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.351897,
+    "lng": -47.694162
   },
   {
     "id": 76,
@@ -1452,7 +1602,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.471126,
+    "lng": -47.586221
   },
   {
     "id": 77,
@@ -1471,7 +1623,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.357461,
+    "lng": -47.694228
   },
   {
     "id": 78,
@@ -1490,7 +1644,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.360281,
+    "lng": -47.687265
   },
   {
     "id": 79,
@@ -1509,7 +1665,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.350187,
+    "lng": -47.693789
   },
   {
     "id": 80,
@@ -1528,7 +1686,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.348468,
+    "lng": -47.688372
   },
   {
     "id": 81,
@@ -1547,7 +1707,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.347105,
+    "lng": -47.850345
   },
   {
     "id": 82,
@@ -1566,7 +1728,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.472174,
+    "lng": -47.585636
   },
   {
     "id": 83,
@@ -1585,7 +1749,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.406569,
+    "lng": -49.096504
   },
   {
     "id": 84,
@@ -1604,7 +1770,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -24.179853,
+    "lng": -46.778318
   },
   {
     "id": 85,
@@ -1623,7 +1791,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.71424,
+    "lng": -46.864545
   },
   {
     "id": 86,
@@ -1642,7 +1812,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.711584,
+    "lng": -49.497684
   },
   {
     "id": 87,
@@ -1661,7 +1833,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.473342,
+    "lng": -46.306348
   },
   {
     "id": 88,
@@ -1680,7 +1854,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.47349,
+    "lng": -46.325015
   },
   {
     "id": 89,
@@ -1699,7 +1875,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.43586,
+    "lng": -46.303588
   },
   {
     "id": 90,
@@ -1718,7 +1896,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.970694,
+    "lng": -46.994447
   },
   {
     "id": 91,
@@ -1737,7 +1917,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.153356,
+    "lng": -47.056492
   },
   {
     "id": 92,
@@ -1756,7 +1938,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.692005,
+    "lng": -48.410804
   },
   {
     "id": 93,
@@ -1775,7 +1959,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.685014,
+    "lng": -48.411337
   },
   {
     "id": 94,
@@ -1794,7 +1980,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.275477,
+    "lng": -50.56675
   },
   {
     "id": 95,
@@ -1813,7 +2001,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.643376,
+    "lng": -50.22536
   },
   {
     "id": 96,
@@ -1832,7 +2022,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.646832,
+    "lng": -50.219599
   },
   {
     "id": 97,
@@ -1851,7 +2043,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.320505,
+    "lng": -46.589505
   },
   {
     "id": 98,
@@ -1870,7 +2064,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.611787,
+    "lng": -50.668995
   },
   {
     "id": 99,
@@ -1889,7 +2085,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.674551,
+    "lng": -46.428449
   },
   {
     "id": 100,
@@ -1908,7 +2106,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.651042,
+    "lng": -46.440566
   },
   {
     "id": 101,
@@ -1927,7 +2127,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.618419,
+    "lng": -46.589519
   },
   {
     "id": 102,
@@ -1946,7 +2148,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.654754,
+    "lng": -46.490133
   },
   {
     "id": 103,
@@ -1965,7 +2169,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.678116,
+    "lng": -46.433036
   },
   {
     "id": 104,
@@ -1984,7 +2190,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.667346,
+    "lng": -46.4284
   },
   {
     "id": 105,
@@ -2003,7 +2211,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.675917,
+    "lng": -46.414671
   },
   {
     "id": 106,
@@ -2022,7 +2232,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.668118,
+    "lng": -46.481444
   },
   {
     "id": 107,
@@ -2041,7 +2253,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.645794,
+    "lng": -46.454974
   },
   {
     "id": 108,
@@ -2060,7 +2274,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -19.966167,
+    "lng": -50.621125
   },
   {
     "id": 109,
@@ -2079,7 +2295,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.248303,
+    "lng": -48.511466
   },
   {
     "id": 110,
@@ -2098,7 +2316,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.247888,
+    "lng": -48.510304
   },
   {
     "id": 111,
@@ -2117,7 +2337,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.273845,
+    "lng": -48.469291
   },
   {
     "id": 112,
@@ -2136,7 +2358,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.940498,
+    "lng": -47.313035
   },
   {
     "id": 113,
@@ -2155,7 +2379,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.125417,
+    "lng": -48.905111
   },
   {
     "id": 114,
@@ -2174,7 +2400,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.122782,
+    "lng": -48.905416
   },
   {
     "id": 115,
@@ -2193,7 +2421,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.127062,
+    "lng": -48.910657
   },
   {
     "id": 116,
@@ -2212,7 +2442,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -24.123836,
+    "lng": -48.906754
   },
   {
     "id": 117,
@@ -2231,7 +2463,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.387849,
+    "lng": -50.947365
   },
   {
     "id": 118,
@@ -2250,7 +2484,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.533742,
+    "lng": -49.313746
   },
   {
     "id": 119,
@@ -2269,7 +2505,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.470768,
+    "lng": -49.233222
   },
   {
     "id": 120,
@@ -2288,7 +2526,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.46994,
+    "lng": -49.217732
   },
   {
     "id": 121,
@@ -2307,7 +2547,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.940534,
+    "lng": -49.341784
   },
   {
     "id": 122,
@@ -2326,7 +2568,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.939771,
+    "lng": -49.340858
   },
   {
     "id": 123,
@@ -2345,7 +2589,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.949179,
+    "lng": -49.342892
   },
   {
     "id": 124,
@@ -2364,7 +2610,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -22.950035,
+    "lng": -49.342051
   },
   {
     "id": 125,
@@ -2383,7 +2631,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.582439,
+    "lng": -46.803875
   },
   {
     "id": 126,
@@ -2402,7 +2652,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.579121,
+    "lng": -46.802336
   },
   {
     "id": 127,
@@ -2421,7 +2673,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.498774,
+    "lng": -46.799004
   },
   {
     "id": 128,
@@ -2440,7 +2694,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.318892,
+    "lng": -50.283566
   },
   {
     "id": 129,
@@ -2459,7 +2715,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.001598,
+    "lng": -50.372834
   },
   {
     "id": 130,
@@ -2478,7 +2736,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.107629,
+    "lng": -50.585053
   },
   {
     "id": 131,
@@ -2497,7 +2757,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.081334,
+    "lng": -48.376911
   },
   {
     "id": 132,
@@ -2516,7 +2778,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.572382,
+    "lng": -49.398085
   },
   {
     "id": 133,
@@ -2535,7 +2799,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.352298,
+    "lng": -48.776227
   },
   {
     "id": 134,
@@ -2554,7 +2820,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Torneira antes da reservação",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.054009,
+    "lng": -46.359756
   },
   {
     "id": 135,
@@ -2573,7 +2841,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.30791,
+    "lng": -49.071055
   },
   {
     "id": 136,
@@ -2592,7 +2862,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.783109,
+    "lng": -49.80887
   },
   {
     "id": 137,
@@ -2611,7 +2883,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.734843,
+    "lng": -49.359287
   },
   {
     "id": 138,
@@ -2630,7 +2904,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.062553,
+    "lng": -50.308392
   },
   {
     "id": 139,
@@ -2649,7 +2925,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.840024,
+    "lng": -51.600527
   },
   {
     "id": 140,
@@ -2668,7 +2946,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.8275,
+    "lng": -49.433919
   },
   {
     "id": 141,
@@ -2687,7 +2967,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.892963,
+    "lng": -45.314775
   },
   {
     "id": 142,
@@ -2706,7 +2988,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.894618,
+    "lng": -45.308519
   },
   {
     "id": 143,
@@ -2725,7 +3009,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.890807,
+    "lng": -45.303178
   },
   {
     "id": 144,
@@ -2744,7 +3030,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.883696,
+    "lng": -50.955861
   },
   {
     "id": 145,
@@ -2763,7 +3051,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.881294,
+    "lng": -50.959374
   },
   {
     "id": 146,
@@ -2782,7 +3072,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.641201,
+    "lng": -47.591271
   },
   {
     "id": 147,
@@ -2801,7 +3093,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": false
+    "endereco_aproximado": false,
+    "lat": -23.641201,
+    "lng": -47.591271
   },
   {
     "id": 148,
@@ -2820,7 +3114,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.908521,
+    "lng": -49.627307
   },
   {
     "id": 149,
@@ -2839,7 +3135,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.885548,
+    "lng": -49.634772
   },
   {
     "id": 150,
@@ -2858,7 +3156,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.710837,
+    "lng": -46.507177
   },
   {
     "id": 151,
@@ -2877,7 +3177,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.710837,
+    "lng": -46.507177
   },
   {
     "id": 152,
@@ -2896,7 +3198,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.7143,
+    "lng": -46.515
   },
   {
     "id": 153,
@@ -2915,7 +3219,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.649781,
+    "lng": -46.556736
   },
   {
     "id": 154,
@@ -2934,7 +3240,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.667161,
+    "lng": -46.538592
   },
   {
     "id": 155,
@@ -2953,7 +3261,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.652771,
+    "lng": -46.556657
   },
   {
     "id": 156,
@@ -2972,7 +3282,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.651983,
+    "lng": -46.555144
   },
   {
     "id": 157,
@@ -2991,7 +3303,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.687038,
+    "lng": -46.506932
   },
   {
     "id": 158,
@@ -3010,7 +3324,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.683942,
+    "lng": -46.548006
   },
   {
     "id": 159,
@@ -3029,7 +3345,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.639798,
+    "lng": -46.493312
   },
   {
     "id": 160,
@@ -3048,7 +3366,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "depois de setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.653614,
+    "lng": -46.531323
   },
   {
     "id": 161,
@@ -3067,7 +3387,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.960937,
+    "lng": -46.327459
   },
   {
     "id": 162,
@@ -3086,7 +3408,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.980523,
+    "lng": -46.300296
   },
   {
     "id": 163,
@@ -3105,7 +3429,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.960937,
+    "lng": -46.327459
   },
   {
     "id": 164,
@@ -3124,7 +3450,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.980853,
+    "lng": -46.306955
   },
   {
     "id": 165,
@@ -3143,7 +3471,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "depois de setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.980853,
+    "lng": -46.306955
   },
   {
     "id": 166,
@@ -3162,7 +3492,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.235245,
+    "lng": -45.905773
   },
   {
     "id": 167,
@@ -3181,7 +3513,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.137869,
+    "lng": -45.783592
   },
   {
     "id": 168,
@@ -3200,7 +3534,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.518015,
+    "lng": -46.749032
   },
   {
     "id": 169,
@@ -3219,7 +3555,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.491898,
+    "lng": -46.599842
   },
   {
     "id": 170,
@@ -3238,7 +3576,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.58159,
+    "lng": -46.66396
   },
   {
     "id": 171,
@@ -3257,7 +3597,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.629242,
+    "lng": -46.754888
   },
   {
     "id": 172,
@@ -3276,7 +3618,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.458609,
+    "lng": -46.686172
   },
   {
     "id": 173,
@@ -3295,7 +3639,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.530431,
+    "lng": -46.632674
   },
   {
     "id": 174,
@@ -3314,7 +3660,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.468372,
+    "lng": -46.597779
   },
   {
     "id": 175,
@@ -3333,7 +3681,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.593248,
+    "lng": -46.563571
   },
   {
     "id": 176,
@@ -3352,7 +3702,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.569466,
+    "lng": -46.690535
   },
   {
     "id": 177,
@@ -3371,7 +3723,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.672686,
+    "lng": -46.645745
   },
   {
     "id": 178,
@@ -3390,7 +3744,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.675919,
+    "lng": -46.651963
   },
   {
     "id": 179,
@@ -3409,7 +3765,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.468514,
+    "lng": -46.695092
   },
   {
     "id": 180,
@@ -3428,7 +3786,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.989523,
+    "lng": -46.394918
   },
   {
     "id": 181,
@@ -3447,7 +3807,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.969283,
+    "lng": -46.383375
   },
   {
     "id": 182,
@@ -3466,7 +3828,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.691213,
+    "lng": -50.924749
   },
   {
     "id": 183,
@@ -3485,7 +3849,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.505407,
+    "lng": -46.292032
   },
   {
     "id": 184,
@@ -3504,7 +3870,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.542169,
+    "lng": -49.245479
   },
   {
     "id": 185,
@@ -3523,7 +3891,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.924538,
+    "lng": -48.698932
   },
   {
     "id": 186,
@@ -3542,7 +3912,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": true,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.335748,
+    "lng": -47.85135
   },
   {
     "id": 187,
@@ -3561,7 +3933,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -23.207907,
+    "lng": -49.60954
   },
   {
     "id": 188,
@@ -3580,7 +3954,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -22.962772,
+    "lng": -45.547362
   },
   {
     "id": 189,
@@ -3599,7 +3975,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.229228,
+    "lng": -50.889013
   },
   {
     "id": 190,
@@ -3618,7 +3996,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -21.934498,
+    "lng": -50.5003
   },
   {
     "id": 191,
@@ -3637,7 +4017,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "depois de setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.949397,
+    "lng": -50.103666
   },
   {
     "id": 192,
@@ -3656,7 +4038,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.887248,
+    "lng": -49.89554
   },
   {
     "id": 193,
@@ -3675,7 +4059,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.886277,
+    "lng": -49.898477
   },
   {
     "id": 194,
@@ -3694,7 +4080,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.889531,
+    "lng": -49.895658
   },
   {
     "id": 195,
@@ -3713,7 +4101,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.888243,
+    "lng": -49.898103
   },
   {
     "id": 196,
@@ -3732,7 +4122,9 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.874301,
+    "lng": -49.898208
   },
   {
     "id": 197,
@@ -3751,6 +4143,8 @@ export const VIGILANCIA_RECORDS: VigilanciaRecord[] = [
     "ponto_da_coleta": "Cavalete/Hidrômetro",
     "periodo": "janeiro a setembro",
     "entre_as_68_cidades": false,
-    "endereco_aproximado": true
+    "endereco_aproximado": true,
+    "lat": -20.251661,
+    "lng": -50.657249
   }
 ];

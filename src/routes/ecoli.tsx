@@ -39,24 +39,24 @@ export const Route = createFileRoute("/ecoli")({
     meta: [
       {
         title:
-          "E. coli na água da Sabesp (2026): Controle (137) + Vigilância Sanitária (197) — Marina Helou",
+          "Monitoramento de E. coli na água da Sabesp (2026) — Marina Helou",
       },
       {
         name: "description",
         content:
-          "Levantamento completo no Sisagua / Ministério da Saúde: 137 registros do controle da Sabesp em 68 cidades + descoberta inédita de 197 amostras positivas da Vigilância Sanitária em 90 municípios (140 cidades no total).",
+          "Consulte no mapa e na busca aberta os municípios, endereços e datas com amostras positivas para Escherichia coli na rede da Sabesp em 2026 (Controle Mensal e Vigilância Sanitária / Sisagua).",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:title",
         content:
-          "E. coli na água da Sabesp (2026): 334 registros em 140 cidades (Sabesp + Vigilância Sanitária)",
+          "Monitoramento de E. coli na água da Sabesp (2026) — Consulta por cidade e endereço",
       },
       {
         property: "og:description",
         content:
-          "Consulte o mapa e os endereços dos 137 pontos do controle da Sabesp e da nova descoberta com 197 amostras positivas da Vigilância Sanitária.",
+          "Mapa interativo e base pública com os registros do Controle da Sabesp (137) e a descoberta na Vigilância Sanitária (197) no Sisagua / Ministério da Saúde.",
       },
     ],
   }),
@@ -97,6 +97,15 @@ function mentionsRecoleta(providencia: string): boolean {
   return norm.includes("recolet");
 }
 
+function isVigilanciaPublicOrSchoolOrHealth(r: MapDisplayRecord): boolean {
+  if (r.endereco_aproximado === false) return true;
+  const p = r.ponto_de_coleta.toUpperCase();
+  return (
+    p.includes("EE ALEXANDRINA BASSITH") ||
+    p.includes("SECRETARIA DE MOBILIDADE URBANA")
+  );
+}
+
 function splitPointCode(ponto: string): { code: string | null; address: string } {
   const match = ponto.match(
     /^([0-9]{3}[-/A-Z0-9.]+|RE[0-9]+)\s+(.+)$/i,
@@ -107,7 +116,7 @@ function splitPointCode(ponto: string): { code: string | null; address: string }
   return { code: match[1], address: match[2] };
 }
 
-// Normaliza os 137 registros do Controle da Sabesp para o formato unificado
+// Normaliza os 137 registros do Controle da Sabesp
 const SABESP_DISPLAY_RECORDS: MapDisplayRecord[] = ECOLI_RECORDS.map((r) => ({
   ...r,
   fonte: "Controle mensal (Sabesp)",
@@ -120,11 +129,25 @@ const SABESP_DISPLAY_RECORDS: MapDisplayRecord[] = ECOLI_RECORDS.map((r) => ({
   endereco_aproximado: false,
 }));
 
+// Normaliza os 197 registros da Vigilância Sanitária (incluindo EE Alexandrina Bassith e Secretaria em Embu das Artes)
 const VIGILANCIA_DISPLAY_RECORDS: MapDisplayRecord[] = VIGILANCIA_RECORDS.map(
-  (r) => ({
-    ...r,
-    id: 1000 + r.id,
-  }),
+  (r) => {
+    const upper = r.ponto_de_coleta.toUpperCase();
+    const isExtraSchool = upper.includes("EE ALEXANDRINA BASSITH");
+    const isExtraPublic = upper.includes("SECRETARIA DE MOBILIDADE URBANA");
+    return {
+      ...r,
+      id: 1000 + r.id,
+      endereco_de_escola_ou_creche:
+        r.endereco_de_escola_ou_creche ||
+        (isExtraSchool ? "sim, pela vigilância" : ""),
+      tipo_do_local: isExtraSchool
+        ? "Estabelecimento de ensino"
+        : isExtraPublic
+          ? "Órgão público"
+          : r.tipo_do_local,
+    };
+  },
 );
 
 const COMBINED_DISPLAY_RECORDS: MapDisplayRecord[] = [
@@ -205,7 +228,7 @@ function EcoliPage() {
         newCitiesRecordsCount++;
         newCitiesSet.add(r.cidade);
       }
-      if (r.endereco_aproximado === false) {
+      if (isVigilanciaPublicOrSchoolOrHealth(r)) {
         identifiedPublicCount++;
       }
       if (r.mes > 9) {
@@ -283,7 +306,7 @@ function EcoliPage() {
         return false;
       if (
         quickFilter === "locais_identificados" &&
-        r.endereco_aproximado !== false
+        !isVigilanciaPublicOrSchoolOrHealth(r)
       )
         return false;
       if (quickFilter === "pos_setembro" && r.mes <= 9) return false;
@@ -318,7 +341,7 @@ function EcoliPage() {
         return false;
       if (
         quickFilter === "locais_identificados" &&
-        r.endereco_aproximado !== false
+        !isVigilanciaPublicOrSchoolOrHealth(r)
       )
         return false;
       if (quickFilter === "pos_setembro" && r.mes <= 9) return false;
@@ -339,7 +362,6 @@ function EcoliPage() {
     searchQuery,
   ]);
 
-  // Ordenação para a visão em tabela
   const sortedTableRecords = useMemo(() => {
     const factor = sortDirection === "ascending" ? 1 : -1;
     return [...filteredRecords].sort((a, b) => {
@@ -354,7 +376,6 @@ function EcoliPage() {
     });
   }, [filteredRecords, sortField, sortDirection]);
 
-  // Agrupamento por cidade para a visão em cartões
   const groupedByCity = useMemo(() => {
     const map = new Map<string, MapDisplayRecord[]>();
     for (const r of filteredRecords) {
@@ -413,88 +434,45 @@ function EcoliPage() {
     ? displayedCitiesList
     : displayedCitiesList.slice(0, 24);
 
-  const activeCsvUrl =
-    activeTab === "vigilancia"
-      ? "/dados/vigilancia_pontos_por_cidade.csv"
-      : "/dados/pontos_por_cidade.csv";
-  const activeCsvFilename =
-    activeTab === "vigilancia"
-      ? "vigilancia_pontos_por_cidade_ecoli_sabesp_2026.csv"
-      : "pontos_por_cidade_ecoli_sabesp_2026.csv";
-
   return (
     <>
-      {/* HERO */}
+      {/* HERO GENÉRICO E INSTITUCIONAL */}
       <section className="band-wine relative overflow-hidden">
         <Folha
           variant={2}
           className="pointer-events-none absolute -right-16 -top-12 hidden h-96 w-96 text-[color:var(--salmon)]/15 md:block"
         />
-        <div className="container-page relative py-12 md:py-18">
+        <div className="container-page relative py-11 md:py-16">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--lime)] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--olive-deep)]">
               <Estrela className="h-3.5 w-3.5" />
-              Água da Sabesp · 2026
+              Transparência da Água · 2026
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
-              Fonte: Sisagua / Ministério da Saúde
+              Dados públicos: Sisagua / Ministério da Saúde
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--terracotta)] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-              Nova descoberta: +197 registros da Vigilância
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1 text-xs font-medium text-white/80">
+              Marina Helou + Marina Bragante
             </span>
           </div>
 
-          <h1 className="mt-6 max-w-4xl text-4xl tracking-tight md:text-6xl">
-            Pontos de coleta com amostras positivas para <em>E. coli</em> em São
-            Paulo
+          <h1 className="mt-5 max-w-4xl text-4xl tracking-tight md:text-6xl">
+            Monitoramento de <em>E. coli</em> na água distribuída pela Sabesp em
+            São Paulo
           </h1>
 
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/85">
-            Além das <strong>137 amostras positivas em 68 cidades</strong>{" "}
-            registradas pela própria Sabesp no controle mensal, nossa
-            investigação própria na base da{" "}
-            <strong>Vigilância Sanitária (Sisagua)</strong> revelou mais{" "}
-            <strong>197 amostras positivas</strong> na rede de distribuição da
-            Sabesp em 2026 — incluindo{" "}
-            <strong>72 municípios que não apareciam na lista das 68</strong>. No
-            total, são <strong>334 registros em 140 cidades paulistas</strong>.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85 md:text-lg">
+            Painel público de consulta às amostras que testaram positivo para{" "}
+            <em>Escherichia coli</em> na rede de distribuição da Sabesp ao longo
+            de 2026. Navegue pelas abas abaixo para consultar tanto os dados do{" "}
+            <strong>Controle Mensal da concessionária</strong> quanto o
+            levantamento inédito nas coletas das{" "}
+            <strong>Vigilâncias Sanitárias Municipais</strong>.
           </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => {
-                switchTab("vigilancia");
-                document
-                  .getElementById("painel-abas-ecoli")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--lime)] px-5 py-3 text-sm font-bold text-[color:var(--olive-deep)] shadow-sm transition-transform hover:-translate-y-0.5"
-            >
-              <Sparkles className="h-4 w-4" />
-              Ver descoberta: Vigilância Sanitária (+197)
-            </button>
-            <a
-              href="#consulta-enderecos"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-            >
-              <Search className="h-4 w-4" />
-              Consultar cidades e endereços
-            </a>
-            <a
-              href={activeCsvUrl}
-              download={activeCsvFilename}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-3 text-xs font-semibold text-white/90 transition-colors hover:bg-white/15"
-            >
-              <Download className="h-4 w-4" />
-              Baixar CSV desta aba
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* BARRA DE ABAS: CONTROLE SABESP vs DESCOBERTA VIGILÂNCIA vs CONSOLIDADO */}
+      {/* BARRA DE ABAS */}
       <div
         id="painel-abas-ecoli"
         className="sticky top-20 z-30 border-b border-border bg-white/95 shadow-2xs backdrop-blur"
@@ -562,47 +540,281 @@ function EcoliPage() {
               : "tab-todas"
         }
       >
-        {/* NÚMEROS PRINCIPAIS + EXPLICAÇÃO DA ABA ATIVA */}
+        {/* INTRODUÇÃO E NÚMEROS PRINCIPAIS DA ABA ATIVA */}
         <section className="band-cream border-b border-border">
           <div className="container-page py-10 md:py-14">
-            {activeTab === "vigilancia" ? (
+            {activeTab === "sabesp" && (
               <>
-                <div className="mb-6 rounded-2xl border-2 border-[color:var(--terracotta)]/40 bg-white p-6 shadow-xs">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--terracotta)] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Investigação própria · Dados inéditos
+                {/* Diagramação editorial da Aba 1 */}
+                <div className="mb-8 grid gap-6 rounded-2xl border border-border bg-white p-6 shadow-2xs md:grid-cols-[1.35fr_1fr] md:items-center md:p-8">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[color:var(--wine)]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--wine)]">
+                      Aba 1 · Conjunto &ldquo;Controle mensal — Amostras fora do
+                      padrão&rdquo;
                     </span>
-                    <span className="text-xs font-semibold text-muted-foreground">
-                      Conjunto &ldquo;Vigilância — Parâmetros básicos (2026)&rdquo; ·
-                      Sisagua / Ministério da Saúde
-                    </span>
+                    <h2 className="mt-3 text-2xl tracking-tight md:text-4xl">
+                      Os 137 registros reportados pela própria <em>Sabesp</em>{" "}
+                      em 68 municípios
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                      Entre janeiro e setembro de 2026, o painel público do{" "}
+                      <strong className="text-foreground">
+                        Sisagua (Ministério da Saúde)
+                      </strong>{" "}
+                      registrou{" "}
+                      <strong className="text-foreground">
+                        137 amostras positivas
+                      </strong>{" "}
+                      para <em>Escherichia coli</em> coletadas e analisadas pela
+                      própria Sabesp na rede de distribuição, em{" "}
+                      <strong className="text-foreground">
+                        68 municípios paulistas
+                      </strong>
+                      . Organizamos abaixo a lista integral das cidades, datas,
+                      endereços dos pontos de coleta e providências registradas.
+                    </p>
                   </div>
-                  <h2 className="mt-3 text-2xl tracking-tight md:text-4xl">
-                    O que a imprensa não mostrou: as coletas das{" "}
-                    <em>vigilâncias sanitárias municipais</em> na rede da Sabesp
-                  </h2>
-                  <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-muted-foreground md:text-base">
-                    Enquanto o noticiário tratou apenas das 137 amostras
-                    informadas pela própria Sabesp (conjunto{" "}
-                    <em>Controle mensal</em>), cruzamos os códigos oficiais dos
-                    sistemas operados pela Sabesp com a base de{" "}
-                    <strong>Vigilância Sanitária do Sisagua</strong> — que reúne
-                    as análises independentes feitas pelas vigilâncias municipais
-                    na água distribuída pela empresa. O resultado revela{" "}
-                    <strong className="text-foreground">
-                      mais 197 amostras positivas para E. coli em 2026
-                    </strong>{" "}
-                    (192 de janeiro a setembro e 5 em outubro/novembro), em{" "}
-                    <strong className="text-foreground">90 municípios</strong> —
-                    sendo{" "}
-                    <strong className="text-[color:var(--navy)]">
-                      72 cidades que sequer apareciam na lista das 68
-                    </strong>
-                    .
-                  </p>
+
+                  <div className="flex flex-col justify-between gap-4 rounded-xl border border-border/80 bg-[color:var(--cream)]/60 p-5">
+                    <div className="space-y-2.5 text-xs">
+                      <p className="font-bold uppercase tracking-[0.12em] text-[color:var(--olive-deep)]">
+                        O que o levantamento na base bruta acrescenta:
+                      </p>
+                      <div className="flex items-start gap-2 text-foreground">
+                        <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[color:var(--wine)]" />
+                        <span>
+                          <strong>51 cidades inéditas:</strong> o noticiário
+                          nomeava 17 municípios; levantamos todas as 68 cidades.
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2 text-foreground">
+                        <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[color:var(--terracotta)]" />
+                        <span>
+                          <strong>17 registros em escolas e creches:</strong>{" "}
+                          em 15 cidades (14 descritos na base + 3 por endereço).
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2 text-foreground">
+                        <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[color:var(--olive)]" />
+                        <span>
+                          <strong>131 pontos geolocalizados:</strong> rua,
+                          número e código do ponto de monitoramento.
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 border-t border-border pt-3">
+                      <a
+                        href="/dados/pontos_por_cidade.csv"
+                        download="pontos_por_cidade_ecoli_sabesp_2026.csv"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[color:var(--olive)] px-3.5 py-2 text-xs font-bold text-white transition-opacity hover:opacity-95"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Baixar planilha (137 registros)
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
+                {/* 4 Cards da Aba 1 */}
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="card-soft flex flex-col justify-between p-6">
+                    <div>
+                      <span className="inline-block rounded-md bg-[color:var(--wine)]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--wine)]">
+                        Dado oficial · Sisagua
+                      </span>
+                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--wine)]">
+                        {stats.totalRecords}
+                      </p>
+                      <p className="mt-2 text-base font-semibold text-foreground">
+                        Amostras positivas para <em>E. coli</em>
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                      Coletadas e analisadas pela própria Sabesp na rede de
+                      distribuição entre janeiro e setembro de 2026 (em 124.015
+                      análises).
+                    </p>
+                  </div>
+
+                  <div className="card-soft flex flex-col justify-between p-6">
+                    <div>
+                      <span className="inline-block rounded-md bg-[color:var(--navy)]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--navy)]">
+                        Dado oficial + Levantamento
+                      </span>
+                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--navy)]">
+                        {stats.totalCities}
+                      </p>
+                      <p className="mt-2 text-base font-semibold text-foreground">
+                        Municípios paulistas
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                      Em {stats.totalUniquePoints} pontos de coleta distintos.
+                      51 cidades (com 69 dos 137 registros) não apareciam nas
+                      matérias.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuickFilter(
+                        quickFilter === "escolas" ? "todos" : "escolas",
+                      );
+                      document
+                        .getElementById("consulta-enderecos")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className={`card-soft flex flex-col justify-between p-6 text-left transition-all hover:-translate-y-0.5 ${
+                      quickFilter === "escolas"
+                        ? "ring-2 ring-[color:var(--terracotta)]"
+                        : ""
+                    }`}
+                  >
+                    <div>
+                      <span className="inline-block rounded-md bg-[color:var(--terracotta)]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--terracotta)]">
+                        14 na base + 3 por endereço
+                      </span>
+                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--terracotta)]">
+                        {stats.schoolCount}
+                      </p>
+                      <p className="mt-2 text-base font-semibold text-foreground">
+                        Registros em endereços de escolas e creches
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs font-medium text-[color:var(--terracotta)] underline">
+                      Em 15 cidades · Clique para filtrar os 17 registros →
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuickFilter(
+                        quickFilter === "repetidos" ? "todos" : "repetidos",
+                      );
+                      document
+                        .getElementById("consulta-enderecos")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className={`card-soft flex flex-col justify-between p-6 text-left transition-all hover:-translate-y-0.5 ${
+                      quickFilter === "repetidos"
+                        ? "ring-2 ring-[color:var(--olive)]"
+                        : ""
+                    }`}
+                  >
+                    <div>
+                      <span className="inline-block rounded-md bg-[color:var(--olive)]/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--olive)]">
+                        Nosso levantamento
+                      </span>
+                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--olive)]">
+                        {stats.totalRepeatedPoints}
+                      </p>
+                      <p className="mt-2 text-base font-semibold text-foreground">
+                        Pontos com mais de 1 registro no ano
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs font-medium text-[color:var(--olive)] underline">
+                      11 amostras em 5 endereços (Embu-Guaçu, SJC, Apiaí e São
+                      Lourenço) →
+                    </p>
+                  </button>
+                </div>
+              </>
+            )}
+
+            {activeTab === "vigilancia" && (
+              <>
+                {/* Diagramação editorial aprimorada da Aba 2 */}
+                <div className="mb-8 overflow-hidden rounded-2xl border border-border bg-white shadow-2xs">
+                  <div className="border-b border-border bg-[color:var(--navy)] px-6 py-5 text-white md:px-8 md:py-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--lime)] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--olive-deep)]">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          Investigação própria · Dados inéditos
+                        </span>
+                        <span className="text-xs font-medium text-white/80">
+                          Conjunto &ldquo;Vigilância — Parâmetros básicos
+                          (2026)&rdquo; · Sisagua
+                        </span>
+                      </div>
+                      <a
+                        href="/dados/vigilancia_pontos_por_cidade.csv"
+                        download="vigilancia_pontos_por_cidade_ecoli_sabesp_2026.csv"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/25"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Baixar CSV da Vigilância (197)
+                      </a>
+                    </div>
+
+                    <h2 className="mt-3 max-w-3xl text-2xl tracking-tight text-white md:text-4xl">
+                      O que a imprensa não mostrou: as coletas das{" "}
+                      <em>vigilâncias sanitárias municipais</em> na rede da
+                      Sabesp
+                    </h2>
+                  </div>
+
+                  <div className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+                    <div className="p-5 md:p-6">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--wine)]">
+                        1 · Por que este dado é novo
+                      </span>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        Toda a cobertura da imprensa baseou-se apenas nas 137
+                        amostras informadas pela própria concessionária (base de{" "}
+                        <em>Controle mensal</em>). Nenhum levantamento havia
+                        cruzado os sistemas da Sabesp com a base independente da{" "}
+                        <strong className="text-foreground">
+                          Vigilância Sanitária
+                        </strong>
+                        .
+                      </p>
+                    </div>
+
+                    <div className="p-5 md:p-6">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--navy)]">
+                        2 · Como fizemos o cruzamento
+                      </span>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        Extraímos todos os códigos oficiais de sistemas de
+                        abastecimento operados pela Sabesp em SP e filtramos as
+                        coletas feitas pelas{" "}
+                        <strong className="text-foreground">
+                          vigilâncias municipais
+                        </strong>{" "}
+                        diretamente na rede de distribuição (cavaletes,
+                        hidrômetros e torneiras antes da reservação).
+                      </p>
+                    </div>
+
+                    <div className="bg-[color:var(--cream)]/45 p-5 md:p-6">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--olive-deep)]">
+                        3 · O que descobrimos
+                      </span>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        Mais{" "}
+                        <strong className="text-foreground">
+                          197 amostras positivas para E. coli
+                        </strong>{" "}
+                        em 2026, espalhadas por{" "}
+                        <strong className="text-foreground">
+                          90 municípios
+                        </strong>{" "}
+                        — incluindo{" "}
+                        <strong className="text-[color:var(--navy)]">
+                          72 cidades que não estavam na lista das 68
+                        </strong>{" "}
+                        e 18 registros em escolas, unidades de saúde e órgãos
+                        públicos.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4 Cards da Aba 2 (Com o 4º card mostrando o número 18 de Escolas, Saúde e Órgãos Públicos) */}
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div className="card-soft flex flex-col justify-between p-6">
                     <div>
@@ -701,65 +913,22 @@ function EcoliPage() {
                         Escolas, Saúde e Órgãos Públicos
                       </span>
                       <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--olive)]">
-                        0
+                        {stats.identifiedPublicCount}
                       </p>
                       <p className="mt-2 text-base font-semibold text-foreground">
-                        Providências preenchidas nas 197 amostras
+                        Registros em escolas, saúde e equipamentos públicos
                       </p>
                     </div>
                     <p className="mt-3 text-xs font-medium text-[color:var(--olive)] underline">
-                      Inclui escolas (Dourado, Piracaia, Salto de Pirapora) e
-                      unidades de saúde (Guararema, Buri, Cajuru) →
+                      6 em escolas/educação, 4 em saúde (Santa Casa, CAPS, PSF,
+                      VISA) e 8 em equipamentos públicos →
                     </p>
                   </button>
                 </div>
-
-                {/* Nota sobre privacidade de endereços residenciais na Vigilância */}
-                <div className="mt-6 rounded-2xl border border-[color:var(--navy)]/25 bg-[color:var(--cream-deep)]/70 p-5 md:p-6">
-                  <div className="grid gap-4 md:grid-cols-[1.2fr_1fr]">
-                    <div className="flex gap-3.5">
-                      <Info className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--navy)]" />
-                      <div className="text-sm leading-relaxed text-foreground">
-                        <p className="font-semibold text-[color:var(--navy)]">
-                          Como os endereços da Vigilância Sanitária são exibidos
-                        </p>
-                        <p className="mt-1 text-muted-foreground">
-                          Diferente da base da Sabesp (que lista pontos fixos de
-                          monitoramento da rede), a Vigilância Sanitária também
-                          coleta em cavaletes de imóveis residenciais. Para
-                          preservar a privacidade de residências, trocamos o
-                          número exato pela faixa da via (
-                          <em>&ldquo;altura do nº 100&rdquo;</em>,{" "}
-                          <em>&ldquo;altura dos nºs 1 a 99&rdquo;</em>). Já{" "}
-                          <strong>
-                            escolas, unidades de saúde, templos e comércios
-                            identificados
-                          </strong>{" "}
-                          aparecem exatamente como estão na base pública.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3.5 border-t border-border pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                      <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--wine)]" />
-                      <div className="text-sm leading-relaxed text-foreground">
-                        <p className="font-semibold text-[color:var(--wine)]">
-                          Duas bases oficiais quase sem sobreposição
-                        </p>
-                        <p className="mt-1 text-muted-foreground">
-                          Apenas 18 municípios aparecem simultaneamente nas duas
-                          bases (com 66 amostras positivas da vigilância em
-                          cidades como São Paulo, Santo André e Mauá). Só 22 das
-                          192 amostras de jan–set caem a até 15 dias de um
-                          registro da Sabesp no mesmo sistema: são ocorrências
-                          distintas na rede de distribuição.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </>
-            ) : activeTab === "todas" ? (
+            )}
+
+            {activeTab === "todas" && (
               <>
                 <p className="section-label">
                   <Estrela className="h-3.5 w-3.5" />
@@ -799,21 +968,31 @@ function EcoliPage() {
                     </p>
                   </div>
 
-                  <div className="card-soft p-6">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuickFilter(
+                        quickFilter === "escolas" ? "todos" : "escolas",
+                      );
+                      document
+                        .getElementById("consulta-enderecos")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="card-soft p-6 text-left transition-all hover:-translate-y-0.5"
+                  >
                     <span className="inline-block rounded-md bg-[color:var(--terracotta)]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--terracotta)]">
                       Escolas e Creches
                     </span>
                     <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--terracotta)]">
-                      21
+                      {stats.schoolCount}
                     </p>
                     <p className="mt-2 text-base font-semibold text-foreground">
                       Registros em endereços escolares
                     </p>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      17 nos pontos do controle da Sabesp + 4 classificados como
-                      estabelecimento de ensino pela Vigilância.
+                    <p className="mt-2 text-xs font-medium text-[color:var(--terracotta)] underline">
+                      17 no Controle da Sabesp + 5 na Vigilância Sanitária →
                     </p>
-                  </div>
+                  </button>
 
                   <div className="card-soft p-6">
                     <span className="inline-block rounded-md bg-[color:var(--olive)]/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--olive)]">
@@ -832,123 +1011,11 @@ function EcoliPage() {
                   </div>
                 </div>
               </>
-            ) : (
-              <>
-                <p className="section-label">
-                  <Estrela className="h-3.5 w-3.5" />
-                  Aba 1 · Controle mensal da própria Sabesp (Jan–Set 2026)
-                </p>
-
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="card-soft flex flex-col justify-between p-6">
-                    <div>
-                      <span className="inline-block rounded-md bg-[color:var(--wine)]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--wine)]">
-                        Dado oficial · Sisagua
-                      </span>
-                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--wine)]">
-                        {stats.totalRecords}
-                      </p>
-                      <p className="mt-2 text-base font-semibold text-foreground">
-                        Amostras positivas para <em>E. coli</em>
-                      </p>
-                    </div>
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      Coletadas e analisadas pela própria Sabesp na rede de
-                      distribuição entre janeiro e setembro de 2026 (em 124.015
-                      análises).
-                    </p>
-                  </div>
-
-                  <div className="card-soft flex flex-col justify-between p-6">
-                    <div>
-                      <span className="inline-block rounded-md bg-[color:var(--navy)]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--navy)]">
-                        Dado oficial + Levantamento
-                      </span>
-                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--navy)]">
-                        {stats.totalCities}
-                      </p>
-                      <p className="mt-2 text-base font-semibold text-foreground">
-                        Municípios paulistas
-                      </p>
-                    </div>
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      Em {stats.totalUniquePoints} pontos de coleta distintos. A
-                      imprensa havia nomeado 17 cidades; levantamos todas as 68
-                      na base pública.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuickFilter(
-                        quickFilter === "escolas" ? "todos" : "escolas",
-                      );
-                      document
-                        .getElementById("consulta-enderecos")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className={`card-soft flex flex-col justify-between p-6 text-left transition-all hover:-translate-y-0.5 ${
-                      quickFilter === "escolas"
-                        ? "ring-2 ring-[color:var(--terracotta)]"
-                        : ""
-                    }`}
-                  >
-                    <div>
-                      <span className="inline-block rounded-md bg-[color:var(--terracotta)]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--terracotta)]">
-                        14 na base + 3 por endereço
-                      </span>
-                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--terracotta)]">
-                        {stats.schoolCount}
-                      </p>
-                      <p className="mt-2 text-base font-semibold text-foreground">
-                        Registros em endereços de escolas e creches
-                      </p>
-                    </div>
-                    <p className="mt-3 text-xs font-medium text-[color:var(--terracotta)] underline">
-                      Em 15 cidades · Clique para filtrar os 17 registros →
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuickFilter(
-                        quickFilter === "repetidos" ? "todos" : "repetidos",
-                      );
-                      document
-                        .getElementById("consulta-enderecos")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className={`card-soft flex flex-col justify-between p-6 text-left transition-all hover:-translate-y-0.5 ${
-                      quickFilter === "repetidos"
-                        ? "ring-2 ring-[color:var(--olive)]"
-                        : ""
-                    }`}
-                  >
-                    <div>
-                      <span className="inline-block rounded-md bg-[color:var(--olive)]/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--olive)]">
-                        Nosso levantamento
-                      </span>
-                      <p className="mt-4 font-serif text-5xl leading-none text-[color:var(--olive)]">
-                        {stats.totalRepeatedPoints}
-                      </p>
-                      <p className="mt-2 text-base font-semibold text-foreground">
-                        Pontos com mais de 1 registro no ano
-                      </p>
-                    </div>
-                    <p className="mt-3 text-xs font-medium text-[color:var(--olive)] underline">
-                      11 amostras em 5 endereços (Embu-Guaçu, SJC, Apiaí e São
-                      Lourenço) →
-                    </p>
-                  </button>
-                </div>
-              </>
             )}
           </div>
         </section>
 
-        {/* MAPA INTERATIVO + GRÁFICO MENSAL + PANORAMA DE CIDADES */}
+        {/* MAPA NAVEGÁVEL COM PONTOS GEOLOCALIZADOS + GRÁFICO MENSAL + LISTA DE CIDADES */}
         <section
           id="mapa-ecoli"
           className="band-sand border-b border-border scroll-mt-24"
@@ -1041,7 +1108,7 @@ function EcoliPage() {
                         Municípios nesta aba · {stats.totalCities} cidades
                       </span>
                       <h2 className="mt-1 text-2xl">
-                        Selecione uma cidade para ver os endereços
+                        Clique em uma cidade para ver seus pontos no mapa
                       </h2>
                     </div>
 
@@ -1076,7 +1143,7 @@ function EcoliPage() {
                       <>
                         Cidades com selo azul{" "}
                         <span className="font-semibold text-[color:var(--navy)]">
-                          ★ nova
+                          nova
                         </span>{" "}
                         não constavam nas 68 cidades do controle da Sabesp.
                       </>
@@ -1418,7 +1485,7 @@ function EcoliPage() {
                       }`}
                     >
                       <Building2 className="h-3.5 w-3.5" />
-                      Escolas, Saúde e Locais Públicos (
+                      Escolas, Saúde e Órgãos Públicos (
                       {stats.identifiedPublicCount})
                     </button>
                   )}
@@ -1584,14 +1651,19 @@ function EcoliPage() {
                           </span>
                         )}
                       </div>
-                      <span className="text-xs font-medium text-muted-foreground">
-                        {group.records.length === 1
-                          ? `Coleta em ${group.records[0].data_coleta}`
-                          : `De ${group.records[0].data_coleta} a ${
-                              group.records[group.records.length - 1]
-                                .data_coleta
-                            }`}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCity(group.cidade);
+                          document
+                            .getElementById("mapa-ecoli")
+                            ?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1 text-xs font-bold text-[color:var(--navy)] hover:bg-[color:var(--cream)]"
+                      >
+                        <MapPin className="h-3.5 w-3.5" />
+                        Ver pontos de {group.cidade} no mapa ↑
+                      </button>
                     </div>
 
                     <div className="divide-y divide-border">
@@ -1662,7 +1734,7 @@ function EcoliPage() {
                                       rel="noreferrer"
                                       className="inline-flex items-center gap-1 font-bold text-[color:var(--navy)] hover:underline"
                                     >
-                                      Ver rua no mapa
+                                      Ver rua no Google Maps
                                       <ExternalLink className="h-3 w-3" />
                                     </a>
                                   </div>
@@ -1685,7 +1757,9 @@ function EcoliPage() {
                                   {r.tipo_do_local &&
                                     r.tipo_do_local !== "não informado" &&
                                     r.tipo_do_local !== "Rede de distribuição" &&
-                                    r.tipo_do_local !== "Escola ou creche" && (
+                                    r.tipo_do_local !== "Escola ou creche" &&
+                                    r.tipo_do_local !==
+                                      "Estabelecimento de ensino" && (
                                       <span className="inline-flex items-center gap-1.5 rounded-md bg-[color:var(--olive)]/12 px-2.5 py-1 text-xs font-bold text-[color:var(--olive-deep)]">
                                         <Building2 className="h-3.5 w-3.5" />
                                         {r.tipo_do_local}
@@ -1908,7 +1982,7 @@ function EcoliPage() {
                               rel="noreferrer"
                               className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[color:var(--navy)] hover:underline"
                             >
-                              Ver rua no mapa{" "}
+                              Ver rua no Google Maps{" "}
                               <ExternalLink className="h-3 w-3" />
                             </a>
                           </td>
@@ -1943,7 +2017,9 @@ function EcoliPage() {
                               {r.tipo_do_local &&
                               r.tipo_do_local !== "não informado" &&
                               r.tipo_do_local !== "Rede de distribuição" &&
-                              r.tipo_do_local !== "Escola ou creche" ? (
+                              r.tipo_do_local !== "Escola ou creche" &&
+                              r.tipo_do_local !==
+                                "Estabelecimento de ensino" ? (
                                 <span className="inline-flex items-center gap-1 rounded bg-[color:var(--olive)]/15 px-2 py-0.5 font-bold text-[color:var(--olive-deep)]">
                                   {r.tipo_do_local}
                                 </span>
@@ -1970,6 +2046,49 @@ function EcoliPage() {
                 </div>
               </div>
             )}
+
+            {/* Nota de contexto e privacidade no rodapé da consulta */}
+            <div className="mt-8 rounded-2xl border border-[color:var(--olive)]/25 bg-[color:var(--cream-deep)]/70 p-5 md:p-6">
+              <div className="grid gap-4 md:grid-cols-[1.2fr_1fr]">
+                <div className="flex gap-3.5">
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--olive)]" />
+                  <div className="text-sm leading-relaxed text-foreground">
+                    <p className="font-semibold text-[color:var(--olive-deep)]">
+                      Como interpretar os registros do Sisagua
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      Cada linha representa uma amostra que testou{" "}
+                      <strong>Presente</strong> para <em>Escherichia coli</em>{" "}
+                      no ponto e na data indicados. O registro mostra onde a
+                      amostra foi coletada —{" "}
+                      <strong>
+                        não significa que a água esteja fora do padrão hoje
+                      </strong>
+                      , nem indica ocorrência de doença. Na aba da Vigilância
+                      Sanitária, endereços residenciais têm o número aproximado
+                      pela centena da via para preservar moradores.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3.5 border-t border-border pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--wine)]" />
+                  <div className="text-sm leading-relaxed text-foreground">
+                    <p className="font-semibold text-[color:var(--wine)]">
+                      O que diz a Sabesp e o que falta na base pública
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      A Sabesp informa que realizou novas coletas (contraprovas)
+                      com resultado negativo e que a água está própria para
+                      consumo. Porém, a base pública do Sisagua{" "}
+                      <strong>não disponibiliza os laudos das recoletas</strong>
+                      , e nas 197 amostras positivas da Vigilância Sanitária o
+                      campo de providência está em branco.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -2069,10 +2188,7 @@ function EcoliPage() {
               <code>PARAMETRO = Escherichia coli</code> e{" "}
               <code>RESULTADO = PRESENTE</code> (197 amostras distintas em 90
               municípios no ano de 2026, sendo 192 de janeiro a setembro em 89
-              municípios e 5 em outubro/novembro). Quando o local da coleta da
-              vigilância é residência ou não tem tipo de estabelecimento
-              informado, o número do imóvel foi substituído pela faixa da
-              centena para resguardar moradores individuais.
+              municípios e 5 em outubro/novembro).
             </p>
           </div>
         </div>

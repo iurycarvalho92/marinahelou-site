@@ -10,6 +10,8 @@ export interface EcoliRecord {
   providencia_registrada: string;
   endereco_de_escola_ou_creche: string;
   registros_no_mesmo_ponto: number;
+  lat: number;
+  lng: number;
 }
 
 export const MESES_NOMES: Record<number, string> = {
@@ -54,7 +56,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Desinfecção do ponto de coleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.693582,
+    "lng": -51.070083
   },
   {
     "id": 2,
@@ -67,7 +71,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Ajuste na cloração, inspeção no local e recoleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.5919,
+    "lng": -47.9016
   },
   {
     "id": 3,
@@ -80,7 +86,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -24.42571,
+    "lng": -48.852219
   },
   {
     "id": 4,
@@ -93,7 +101,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.426762,
+    "lng": -48.851624
   },
   {
     "id": 5,
@@ -106,7 +116,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -24.42571,
+    "lng": -48.852219
   },
   {
     "id": 6,
@@ -119,7 +131,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.512814,
+    "lng": -48.842887
   },
   {
     "id": 7,
@@ -132,7 +146,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga no ramal/cavalete",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.773212,
+    "lng": -50.467664
   },
   {
     "id": 8,
@@ -145,7 +161,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Realizado descarga no cavalete do imovel  recoleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.664574,
+    "lng": -50.422896
   },
   {
     "id": 9,
@@ -158,7 +176,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências, se pertinente.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.92194,
+    "lng": -50.73389
   },
   {
     "id": 10,
@@ -171,7 +191,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Ajuste na dosagem do produto químico.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.921303,
+    "lng": -50.730225
   },
   {
     "id": 11,
@@ -184,7 +206,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Ajuste na cloração, inspeção no local e recoleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.01306,
+    "lng": -49.47417
   },
   {
     "id": 12,
@@ -197,7 +221,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e a montante e jusante",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.855362,
+    "lng": -46.139855
   },
   {
     "id": 13,
@@ -210,7 +236,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.614891,
+    "lng": -45.090227
   },
   {
     "id": 14,
@@ -223,7 +251,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.73611,
+    "lng": -48.12278
   },
   {
     "id": 15,
@@ -236,7 +266,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.725793,
+    "lng": -48.105466
   },
   {
     "id": 16,
@@ -249,7 +281,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta no ponto",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.207297,
+    "lng": -46.768829
   },
   {
     "id": 17,
@@ -262,7 +296,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.723522,
+    "lng": -46.61636
   },
   {
     "id": 18,
@@ -275,7 +311,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.720248,
+    "lng": -46.610929
   },
   {
     "id": 19,
@@ -288,7 +326,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.695952,
+    "lng": -46.599154
   },
   {
     "id": 20,
@@ -301,7 +341,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga e desinfecção no ponto de coleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.426522,
+    "lng": -50.204422
   },
   {
     "id": 21,
@@ -314,7 +356,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.025233,
+    "lng": -47.379747
   },
   {
     "id": 22,
@@ -327,7 +371,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta no ponto",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.040051,
+    "lng": -47.372024
   },
   {
     "id": 23,
@@ -340,7 +386,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.670525,
+    "lng": -46.812537
   },
   {
     "id": 24,
@@ -353,7 +401,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.63019,
+    "lng": -46.874758
   },
   {
     "id": 25,
@@ -366,7 +416,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.830403,
+    "lng": -46.812685
   },
   {
     "id": 26,
@@ -379,7 +431,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.830403,
+    "lng": -46.812685
   },
   {
     "id": 27,
@@ -392,7 +446,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 3
+    "registros_no_mesmo_ponto": 3,
+    "lat": -23.878013,
+    "lng": -46.792513
   },
   {
     "id": 28,
@@ -405,7 +461,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 3
+    "registros_no_mesmo_ponto": 3,
+    "lat": -23.878013,
+    "lng": -46.792513
   },
   {
     "id": 29,
@@ -418,7 +476,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.873485,
+    "lng": -46.792152
   },
   {
     "id": 30,
@@ -431,7 +491,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 3
+    "registros_no_mesmo_ponto": 3,
+    "lat": -23.878013,
+    "lng": -46.792513
   },
   {
     "id": 31,
@@ -444,7 +506,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.881025,
+    "lng": -46.780456
   },
   {
     "id": 32,
@@ -457,7 +521,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.492803,
+    "lng": -51.660782
   },
   {
     "id": 33,
@@ -470,7 +536,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Paralisação do Poço 02 Rosanela devido à perda de vazão. Abastecimento por caminhão-pipa.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.571293,
+    "lng": -52.473259
   },
   {
     "id": 34,
@@ -483,7 +551,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Ajuste na cloração, inspeção no local e recoleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.186502,
+    "lng": -48.532099
   },
   {
     "id": 35,
@@ -496,7 +566,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Desinfecção e a descarga de água no cavalete",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.355815,
+    "lng": -48.216983
   },
   {
     "id": 36,
@@ -509,7 +581,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga de água no cavalete e desinfecção no ponto de coleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.352123,
+    "lng": -48.231223
   },
   {
     "id": 37,
@@ -522,7 +596,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.991985,
+    "lng": -46.196489
   },
   {
     "id": 38,
@@ -535,7 +611,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.945576,
+    "lng": -46.291074
   },
   {
     "id": 39,
@@ -548,7 +626,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.976695,
+    "lng": -46.224066
   },
   {
     "id": 40,
@@ -561,7 +641,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.427244,
+    "lng": -46.551428
   },
   {
     "id": 41,
@@ -574,7 +656,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.404228,
+    "lng": -46.451678
   },
   {
     "id": 42,
@@ -587,7 +671,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "sim, pela pesquisa de endereços",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.466477,
+    "lng": -46.542438
   },
   {
     "id": 43,
@@ -600,7 +686,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.454085,
+    "lng": -46.451981
   },
   {
     "id": 44,
@@ -613,7 +701,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.422148,
+    "lng": -46.551439
   },
   {
     "id": 45,
@@ -626,7 +716,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.420676,
+    "lng": -46.556356
   },
   {
     "id": 46,
@@ -639,7 +731,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.58556,
+    "lng": -48.59306
   },
   {
     "id": 47,
@@ -652,7 +746,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.183169,
+    "lng": -46.789518
   },
   {
     "id": 48,
@@ -665,7 +761,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.732581,
+    "lng": -46.847706
   },
   {
     "id": 49,
@@ -678,7 +776,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.756627,
+    "lng": -46.793274
   },
   {
     "id": 50,
@@ -691,7 +791,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.691195,
+    "lng": -46.861896
   },
   {
     "id": 51,
@@ -704,7 +806,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta no ponto",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.163047,
+    "lng": -47.045688
   },
   {
     "id": 52,
@@ -717,7 +821,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "sim, pela pesquisa de endereços",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.140716,
+    "lng": -47.085389
   },
   {
     "id": 53,
@@ -730,7 +836,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.318199,
+    "lng": -47.632193
   },
   {
     "id": 54,
@@ -743,7 +851,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.925762,
+    "lng": -47.895245
   },
   {
     "id": 55,
@@ -756,7 +866,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.563729,
+    "lng": -44.924695
   },
   {
     "id": 56,
@@ -769,7 +881,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.74833,
+    "lng": -45.126467
   },
   {
     "id": 57,
@@ -782,7 +896,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.321913,
+    "lng": -46.585899
   },
   {
     "id": 58,
@@ -795,7 +911,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.655612,
+    "lng": -46.446534
   },
   {
     "id": 59,
@@ -808,7 +926,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga e desinfecção no ponto de coleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.21697,
+    "lng": -51.836868
   },
   {
     "id": 60,
@@ -821,7 +941,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.459653,
+    "lng": -46.273413
   },
   {
     "id": 61,
@@ -834,7 +956,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.459142,
+    "lng": -46.275136
   },
   {
     "id": 62,
@@ -847,7 +971,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.460413,
+    "lng": -46.283144
   },
   {
     "id": 63,
@@ -860,7 +986,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.100306,
+    "lng": -46.637921
   },
   {
     "id": 64,
@@ -873,7 +1001,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta no ponto",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.955798,
+    "lng": -47.320178
   },
   {
     "id": 65,
@@ -886,7 +1016,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.947499,
+    "lng": -47.26064
   },
   {
     "id": 66,
@@ -899,7 +1031,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências, se pertinente.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.410661,
+    "lng": -51.523841
   },
   {
     "id": 67,
@@ -912,7 +1046,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga e desinfecção no ponto de coleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.41278,
+    "lng": -50.57583
   },
   {
     "id": 68,
@@ -925,7 +1061,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Rompimento do ponto de injeção de cloro, já reparado.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.416583,
+    "lng": -50.592602
   },
   {
     "id": 69,
@@ -938,7 +1076,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Manutenção corretiva no sistema.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.543478,
+    "lng": -50.598486
   },
   {
     "id": 70,
@@ -951,7 +1091,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.715469,
+    "lng": -47.880306
   },
   {
     "id": 71,
@@ -964,7 +1106,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.343957,
+    "lng": -48.771349
   },
   {
     "id": 72,
@@ -977,7 +1121,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.911894,
+    "lng": -45.3719
   },
   {
     "id": 73,
@@ -990,7 +1136,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências, se pertinente.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.885307,
+    "lng": -51.72984
   },
   {
     "id": 74,
@@ -1003,7 +1151,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.381849,
+    "lng": -46.963997
   },
   {
     "id": 75,
@@ -1016,7 +1166,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.382451,
+    "lng": -46.966293
   },
   {
     "id": 76,
@@ -1029,7 +1181,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.85111,
+    "lng": -51.08667
   },
   {
     "id": 77,
@@ -1042,7 +1196,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga no ramal/cavalete.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.570631,
+    "lng": -51.980846
   },
   {
     "id": 78,
@@ -1055,7 +1211,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga em rede de distribuição.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.770558,
+    "lng": -52.106143
   },
   {
     "id": 79,
@@ -1068,7 +1226,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Comunicado a área operacional para providências.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.914043,
+    "lng": -51.301717
   },
   {
     "id": 80,
@@ -1081,7 +1241,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.456996,
+    "lng": -47.81739
   },
   {
     "id": 81,
@@ -1094,7 +1256,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Rural",
     "providencia_registrada": "Ajuste na cloração, inspeção no local e recoleta.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -24.098734,
+    "lng": -48.365005
   },
   {
     "id": 82,
@@ -1107,7 +1271,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.528314,
+    "lng": -45.850094
   },
   {
     "id": 83,
@@ -1120,7 +1286,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.66124,
+    "lng": -47.52545
   },
   {
     "id": 84,
@@ -1133,7 +1301,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "sim, pela pesquisa de endereços",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.667108,
+    "lng": -46.528795
   },
   {
     "id": 85,
@@ -1146,7 +1316,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga no ramal/cavalete.",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.846254,
+    "lng": -51.390878
   },
   {
     "id": 86,
@@ -1159,7 +1331,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.926489,
+    "lng": -46.385452
   },
   {
     "id": 87,
@@ -1172,7 +1346,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.888204,
+    "lng": -46.190749
   },
   {
     "id": 88,
@@ -1185,7 +1361,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.775948,
+    "lng": -46.521991
   },
   {
     "id": 89,
@@ -1198,7 +1376,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.2099,
+    "lng": -45.904363
   },
   {
     "id": 90,
@@ -1211,7 +1391,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.230849,
+    "lng": -45.888177
   },
   {
     "id": 91,
@@ -1224,7 +1406,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.2099,
+    "lng": -45.904363
   },
   {
     "id": 92,
@@ -1237,7 +1421,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.170406,
+    "lng": -45.805265
   },
   {
     "id": 93,
@@ -1250,7 +1436,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.1989,
+    "lng": -45.86391
   },
   {
     "id": 94,
@@ -1263,7 +1451,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.160337,
+    "lng": -45.908037
   },
   {
     "id": 95,
@@ -1276,7 +1466,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.27146,
+    "lng": -45.903755
   },
   {
     "id": 96,
@@ -1289,7 +1481,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.179136,
+    "lng": -45.886893
   },
   {
     "id": 97,
@@ -1302,7 +1496,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.263585,
+    "lng": -45.90536
   },
   {
     "id": 98,
@@ -1315,7 +1511,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.852061,
+    "lng": -46.944257
   },
   {
     "id": 99,
@@ -1328,7 +1526,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 2
+    "registros_no_mesmo_ponto": 2,
+    "lat": -23.852061,
+    "lng": -46.944257
   },
   {
     "id": 100,
@@ -1341,7 +1541,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.753178,
+    "lng": -48.573266
   },
   {
     "id": 101,
@@ -1354,7 +1556,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.751203,
+    "lng": -48.568278
   },
   {
     "id": 102,
@@ -1367,7 +1571,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra será recoletada para confirmação de resultado.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.657562,
+    "lng": -46.68508
   },
   {
     "id": 103,
@@ -1380,7 +1586,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.513719,
+    "lng": -46.652279
   },
   {
     "id": 104,
@@ -1393,7 +1601,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.545446,
+    "lng": -46.698127
   },
   {
     "id": 105,
@@ -1406,7 +1616,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.685892,
+    "lng": -46.764224
   },
   {
     "id": 106,
@@ -1419,7 +1631,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.560511,
+    "lng": -46.511438
   },
   {
     "id": 107,
@@ -1432,7 +1646,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.544707,
+    "lng": -46.697392
   },
   {
     "id": 108,
@@ -1445,7 +1661,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "amostra será recoletada para confirmação de resultados",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.707672,
+    "lng": -46.631567
   },
   {
     "id": 109,
@@ -1458,7 +1676,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.492544,
+    "lng": -46.422659
   },
   {
     "id": 110,
@@ -1471,7 +1691,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amosra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.473248,
+    "lng": -46.658445
   },
   {
     "id": 111,
@@ -1484,7 +1706,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.50528,
+    "lng": -46.452347
   },
   {
     "id": 112,
@@ -1497,7 +1721,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.493237,
+    "lng": -46.451864
   },
   {
     "id": 113,
@@ -1510,7 +1736,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.484237,
+    "lng": -46.407417
   },
   {
     "id": 114,
@@ -1523,7 +1751,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.643748,
+    "lng": -46.689497
   },
   {
     "id": 115,
@@ -1536,7 +1766,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.709719,
+    "lng": -46.658279
   },
   {
     "id": 116,
@@ -1549,7 +1781,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.752096,
+    "lng": -46.682356
   },
   {
     "id": 117,
@@ -1562,7 +1796,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.510942,
+    "lng": -46.749076
   },
   {
     "id": 118,
@@ -1575,7 +1811,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.517754,
+    "lng": -46.749946
   },
   {
     "id": 119,
@@ -1588,7 +1826,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.67994,
+    "lng": -46.715009
   },
   {
     "id": 120,
@@ -1601,7 +1841,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.659329,
+    "lng": -46.647757
   },
   {
     "id": 121,
@@ -1614,7 +1856,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.682819,
+    "lng": -46.70077
   },
   {
     "id": 122,
@@ -1627,7 +1871,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra recoletada.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.49064,
+    "lng": -46.410544
   },
   {
     "id": 123,
@@ -1640,7 +1886,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.627419,
+    "lng": -47.094666
   },
   {
     "id": 124,
@@ -1653,7 +1901,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.766938,
+    "lng": -45.741103
   },
   {
     "id": 125,
@@ -1666,7 +1916,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.713974,
+    "lng": -45.426322
   },
   {
     "id": 126,
@@ -1679,7 +1931,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e a montante e jusante",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.983752,
+    "lng": -46.382242
   },
   {
     "id": 127,
@@ -1692,7 +1946,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga + recoleta do ponto e à montante e jusante",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.949188,
+    "lng": -46.457542
   },
   {
     "id": 128,
@@ -1705,7 +1961,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Manutenção na alimentação elétrica da dosadora de hipoclorito (desarme de disjuntor) - retomada da dosagem",
     "endereco_de_escola_ou_creche": "sim, pela base",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.613904,
+    "lng": -46.709931
   },
   {
     "id": 129,
@@ -1718,7 +1976,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Amostra Recoletada",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.964923,
+    "lng": -47.506079
   },
   {
     "id": 130,
@@ -1731,7 +1991,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Descarga e desinfecção da rede",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -21.478974,
+    "lng": -46.726217
   },
   {
     "id": 131,
@@ -1744,7 +2006,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.32212,
+    "lng": -47.778659
   },
   {
     "id": 132,
@@ -1757,7 +2021,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.387021,
+    "lng": -47.941203
   },
   {
     "id": 133,
@@ -1770,7 +2036,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Será avaliado em Análise Crítica.",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -22.999767,
+    "lng": -45.534033
   },
   {
     "id": 134,
@@ -1783,7 +2051,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.041682,
+    "lng": -45.569818
   },
   {
     "id": 135,
@@ -1796,7 +2066,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.498363,
+    "lng": -45.13557
   },
   {
     "id": 136,
@@ -1809,7 +2081,9 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.239173,
+    "lng": -46.841403
   },
   {
     "id": 137,
@@ -1822,6 +2096,8 @@ export const ECOLI_RECORDS: EcoliRecord[] = [
     "zona": "Urbana",
     "providencia_registrada": "Recoleta no ponto",
     "endereco_de_escola_ou_creche": "",
-    "registros_no_mesmo_ponto": 1
+    "registros_no_mesmo_ponto": 1,
+    "lat": -23.197141,
+    "lng": -46.826594
   }
 ];
