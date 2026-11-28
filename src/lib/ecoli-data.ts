@@ -22,6 +22,9 @@ export const MESES_NOMES: Record<number, string> = {
   7: "Julho",
   8: "Agosto",
   9: "Setembro",
+  10: "Outubro",
+  11: "Novembro",
+  12: "Dezembro",
 };
 
 export const MESES_CURTOS: Record<number, string> = {
@@ -34,6 +37,9 @@ export const MESES_CURTOS: Record<number, string> = {
   7: "Jul",
   8: "Ago",
   9: "Set",
+  10: "Out",
+  11: "Nov",
+  12: "Dez",
 };
 
 export const ECOLI_RECORDS: EcoliRecord[] = [

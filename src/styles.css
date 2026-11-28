@@ -405,6 +405,32 @@
   color: oklch(0.98 0.03 94);
 }
 
+/* ---- Abas acessíveis (/ecoli) ---- */
+.ecoli-tablist {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+.ecoli-tablist::-webkit-scrollbar {
+  display: none;
+}
+.ecoli-tablist [role="tab"] {
+  flex: none;
+  position: relative;
+  scroll-snap-align: start;
+}
+.ecoli-tablist [role="tab"][aria-selected="true"] {
+  color: var(--wine);
+  background-color: var(--cream);
+}
+.ecoli-tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 4px solid var(--wine);
+}
+
 /* ---- Tabela responsiva e ordenável (/ecoli) ---- */
 .ecoli-table-wrapper {
   overflow: auto;

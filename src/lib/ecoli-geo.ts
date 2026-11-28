@@ -14,201 +14,33 @@ export const SP_STATE_SVG_PATHS: string[] = [
 ];
 
 export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
-  "São Paulo": {
-    "lat": -23.5329,
-    "lng": -46.6395,
-    "ibge": "3550308",
-    "svgX": 552.1,
-    "svgY": 341.5
-  },
-  "São José dos Campos": {
-    "lat": -23.1896,
-    "lng": -45.8841,
-    "ibge": "3549904",
-    "svgX": 609.7,
-    "svgY": 313.2
-  },
-  "Embu-Guaçu": {
-    "lat": -23.8297,
-    "lng": -46.8136,
-    "ibge": "3515103",
-    "svgX": 538.9,
-    "svgY": 366.0
-  },
-  "Guarulhos": {
-    "lat": -23.4538,
-    "lng": -46.5333,
-    "ibge": "3518800",
-    "svgX": 560.2,
-    "svgY": 335.0
-  },
-  "Apiaí": {
-    "lat": -24.5108,
-    "lng": -48.8443,
-    "ibge": "3502705",
-    "svgX": 384.2,
-    "svgY": 422.2
-  },
-  "Diadema": {
-    "lat": -23.6813,
-    "lng": -46.6205,
-    "ibge": "3513801",
-    "svgX": 553.6,
-    "svgY": 353.8
-  },
-  "Guarujá": {
-    "lat": -23.9888,
-    "lng": -46.258,
-    "ibge": "3518701",
-    "svgX": 581.2,
-    "svgY": 379.1
-  },
-  "Itapecerica da Serra": {
-    "lat": -23.7161,
-    "lng": -46.8572,
-    "ibge": "3522208",
-    "svgX": 535.6,
-    "svgY": 356.6
-  },
-  "Mogi das Cruzes": {
-    "lat": -23.5208,
-    "lng": -46.1854,
-    "ibge": "3530607",
-    "svgX": 586.7,
-    "svgY": 340.5
-  },
-  "Paraguaçu Paulista": {
-    "lat": -22.4114,
-    "lng": -50.5732,
-    "ibge": "3535507",
-    "svgX": 252.5,
-    "svgY": 249.0
-  },
-  "Bastos": {
-    "lat": -21.921,
-    "lng": -50.7357,
-    "ibge": "3505807",
-    "svgX": 240.1,
-    "svgY": 208.6
-  },
-  "Cajati": {
-    "lat": -24.7324,
-    "lng": -48.1223,
-    "ibge": "3509254",
-    "svgX": 439.2,
-    "svgY": 440.5
-  },
-  "Elias Fausto": {
-    "lat": -23.0428,
-    "lng": -47.3682,
-    "ibge": "3514908",
-    "svgX": 496.6,
-    "svgY": 301.1
-  },
-  "Embu das Artes": {
-    "lat": -23.6437,
-    "lng": -46.8579,
-    "ibge": "3515004",
-    "svgX": 535.5,
-    "svgY": 350.7
-  },
-  "Guariba": {
-    "lat": -21.3594,
-    "lng": -48.2316,
-    "ibge": "3518602",
-    "svgX": 430.9,
-    "svgY": 162.3
-  },
-  "Itupeva": {
-    "lat": -23.1526,
-    "lng": -47.0593,
-    "ibge": "3524006",
-    "svgX": 520.2,
-    "svgY": 310.2
-  },
-  "Monte Mor": {
-    "lat": -22.945,
-    "lng": -47.3122,
-    "ibge": "3531803",
-    "svgX": 500.9,
-    "svgY": 293.0
-  },
-  "Pirapora do Bom Jesus": {
-    "lat": -23.3965,
-    "lng": -46.9991,
-    "ibge": "3539103",
-    "svgX": 524.7,
-    "svgY": 330.3
-  },
-  "Presidente Epitácio": {
-    "lat": -21.7651,
-    "lng": -52.1111,
-    "ibge": "3541307",
-    "svgX": 135.4,
-    "svgY": 195.7
-  },
-  "Santos": {
-    "lat": -23.9535,
-    "lng": -46.335,
-    "ibge": "3548500",
-    "svgX": 575.3,
-    "svgY": 376.2
-  },
-  "São Lourenço da Serra": {
-    "lat": -23.8491,
-    "lng": -46.9432,
-    "ibge": "3549953",
-    "svgX": 529.0,
-    "svgY": 367.6
-  },
-  "São Manuel": {
-    "lat": -22.7321,
-    "lng": -48.5723,
-    "ibge": "3550100",
-    "svgX": 404.9,
-    "svgY": 275.5
-  },
-  "São Sebastião": {
-    "lat": -23.7951,
-    "lng": -45.4143,
-    "ibge": "3550704",
-    "svgX": 645.5,
-    "svgY": 363.2
-  },
-  "São Vicente": {
-    "lat": -23.9574,
-    "lng": -46.3883,
-    "ibge": "3551009",
-    "svgX": 571.3,
-    "svgY": 376.5
-  },
-  "Tatuí": {
-    "lat": -23.3487,
-    "lng": -47.8461,
-    "ibge": "3554003",
-    "svgX": 460.2,
-    "svgY": 326.3
-  },
-  "Taubaté": {
-    "lat": -23.0104,
-    "lng": -45.5593,
-    "ibge": "3554102",
-    "svgX": 634.4,
-    "svgY": 298.4
-  },
-  "Várzea Paulista": {
-    "lat": -23.2136,
-    "lng": -46.8234,
-    "ibge": "3556503",
-    "svgX": 538.1,
-    "svgY": 315.2
-  },
   "Adamantina": {
     "lat": -21.682,
     "lng": -51.0737,
     "ibge": "3500105",
     "svgX": 214.4,
     "svgY": 188.9
+  },
+  "Adolfo": {
+    "lat": -21.2325,
+    "lng": -49.6451,
+    "ibge": "3500204",
+    "svgX": 323.2,
+    "svgY": 151.8
+  },
+  "Águas de São Pedro": {
+    "lat": -22.5977,
+    "lng": -47.8734,
+    "ibge": "3500600",
+    "svgX": 458.1,
+    "svgY": 264.4
+  },
+  "Aguas de Sao Pedro": {
+    "lat": -22.5977,
+    "lng": -47.8734,
+    "ibge": "3500600",
+    "svgX": 458.1,
+    "svgY": 264.4
   },
   "Alambari": {
     "lat": -23.5503,
@@ -217,6 +49,27 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 456.3,
     "svgY": 343.0
   },
+  "Apiaí": {
+    "lat": -24.5108,
+    "lng": -48.8443,
+    "ibge": "3502705",
+    "svgX": 384.2,
+    "svgY": 422.2
+  },
+  "Araçariguama": {
+    "lat": -23.4366,
+    "lng": -47.0608,
+    "ibge": "3502754",
+    "svgX": 520.0,
+    "svgY": 333.6
+  },
+  "Aracariguama": {
+    "lat": -23.4366,
+    "lng": -47.0608,
+    "ibge": "3502754",
+    "svgX": 520.0,
+    "svgY": 333.6
+  },
   "Arco-Íris": {
     "lat": -21.7728,
     "lng": -50.466,
@@ -224,12 +77,54 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 260.7,
     "svgY": 196.4
   },
+  "Arujá": {
+    "lat": -23.3965,
+    "lng": -46.32,
+    "ibge": "3503901",
+    "svgX": 576.5,
+    "svgY": 330.3
+  },
+  "Aruja": {
+    "lat": -23.3965,
+    "lng": -46.32,
+    "ibge": "3503901",
+    "svgX": 576.5,
+    "svgY": 330.3
+  },
   "Assis": {
     "lat": -22.66,
     "lng": -50.4183,
     "ibge": "3504008",
     "svgX": 264.3,
     "svgY": 269.5
+  },
+  "Barra do Chapéu": {
+    "lat": -24.4722,
+    "lng": -49.0238,
+    "ibge": "3505351",
+    "svgX": 370.5,
+    "svgY": 419.0
+  },
+  "Barra do Chapeu": {
+    "lat": -24.4722,
+    "lng": -49.0238,
+    "ibge": "3505351",
+    "svgX": 370.5,
+    "svgY": 419.0
+  },
+  "Barueri": {
+    "lat": -23.5057,
+    "lng": -46.879,
+    "ibge": "3505708",
+    "svgX": 533.9,
+    "svgY": 339.3
+  },
+  "Bastos": {
+    "lat": -21.921,
+    "lng": -50.7357,
+    "ibge": "3505807",
+    "svgX": 240.1,
+    "svgY": 208.6
   },
   "Bernardino de Campos": {
     "lat": -23.0164,
@@ -245,12 +140,82 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 590.2,
     "svgY": 367.6
   },
+  "Botucatu": {
+    "lat": -22.8837,
+    "lng": -48.4437,
+    "ibge": "3507506",
+    "svgX": 414.7,
+    "svgY": 288.0
+  },
+  "Bragança Paulista": {
+    "lat": -22.9527,
+    "lng": -46.5419,
+    "ibge": "3507605",
+    "svgX": 559.6,
+    "svgY": 293.7
+  },
+  "Braganca Paulista": {
+    "lat": -22.9527,
+    "lng": -46.5419,
+    "ibge": "3507605",
+    "svgX": 559.6,
+    "svgY": 293.7
+  },
+  "Buri": {
+    "lat": -23.7977,
+    "lng": -48.5958,
+    "ibge": "3508009",
+    "svgX": 403.1,
+    "svgY": 363.4
+  },
+  "Caçapava": {
+    "lat": -23.0992,
+    "lng": -45.7076,
+    "ibge": "3508504",
+    "svgX": 623.1,
+    "svgY": 305.8
+  },
+  "Cacapava": {
+    "lat": -23.0992,
+    "lng": -45.7076,
+    "ibge": "3508504",
+    "svgX": 623.1,
+    "svgY": 305.8
+  },
   "Cachoeira Paulista": {
     "lat": -22.6665,
     "lng": -45.0154,
     "ibge": "3508603",
     "svgX": 675.8,
     "svgY": 270.1
+  },
+  "Caiabu": {
+    "lat": -22.0127,
+    "lng": -51.2394,
+    "ibge": "3508900",
+    "svgX": 201.8,
+    "svgY": 216.1
+  },
+  "Caieiras": {
+    "lat": -23.3607,
+    "lng": -46.7397,
+    "ibge": "3509007",
+    "svgX": 544.5,
+    "svgY": 327.3
+  },
+  "Cajati": {
+    "lat": -24.7324,
+    "lng": -48.1223,
+    "ibge": "3509254",
+    "svgX": 439.2,
+    "svgY": 440.5
+  },
+  "Cajuru": {
+    "lat": -21.2749,
+    "lng": -47.303,
+    "ibge": "3509403",
+    "svgX": 501.6,
+    "svgY": 155.3
   },
   "Campo Limpo Paulista": {
     "lat": -23.2078,
@@ -259,12 +224,124 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 540.8,
     "svgY": 314.7
   },
+  "Capão Bonito": {
+    "lat": -24.0113,
+    "lng": -48.3482,
+    "ibge": "3510203",
+    "svgX": 422.0,
+    "svgY": 381.0
+  },
+  "Capao Bonito": {
+    "lat": -24.0113,
+    "lng": -48.3482,
+    "ibge": "3510203",
+    "svgX": 422.0,
+    "svgY": 381.0
+  },
+  "Carapicuíba": {
+    "lat": -23.5235,
+    "lng": -46.8407,
+    "ibge": "3510609",
+    "svgX": 536.8,
+    "svgY": 340.8
+  },
+  "Carapicuiba": {
+    "lat": -23.5235,
+    "lng": -46.8407,
+    "ibge": "3510609",
+    "svgX": 536.8,
+    "svgY": 340.8
+  },
+  "Cardoso": {
+    "lat": -20.08,
+    "lng": -49.9183,
+    "ibge": "3510708",
+    "svgX": 302.4,
+    "svgY": 56.8
+  },
+  "Charqueada": {
+    "lat": -22.5096,
+    "lng": -47.7755,
+    "ibge": "3511706",
+    "svgX": 465.6,
+    "svgY": 257.1
+  },
+  "Conchas": {
+    "lat": -23.0154,
+    "lng": -48.0134,
+    "ibge": "3512308",
+    "svgX": 447.5,
+    "svgY": 298.8
+  },
+  "Cubatão": {
+    "lat": -23.8911,
+    "lng": -46.424,
+    "ibge": "3513504",
+    "svgX": 568.5,
+    "svgY": 371.1
+  },
+  "Cubatao": {
+    "lat": -23.8911,
+    "lng": -46.424,
+    "ibge": "3513504",
+    "svgX": 568.5,
+    "svgY": 371.1
+  },
+  "Diadema": {
+    "lat": -23.6813,
+    "lng": -46.6205,
+    "ibge": "3513801",
+    "svgX": 553.6,
+    "svgY": 353.8
+  },
+  "Dourado": {
+    "lat": -22.1044,
+    "lng": -48.3178,
+    "ibge": "3514304",
+    "svgX": 424.3,
+    "svgY": 223.7
+  },
   "Echaporã": {
     "lat": -22.4326,
     "lng": -50.2038,
     "ibge": "3514700",
     "svgX": 280.6,
     "svgY": 250.8
+  },
+  "Elias Fausto": {
+    "lat": -23.0428,
+    "lng": -47.3682,
+    "ibge": "3514908",
+    "svgX": 496.6,
+    "svgY": 301.1
+  },
+  "Embu das Artes": {
+    "lat": -23.6437,
+    "lng": -46.8579,
+    "ibge": "3515004",
+    "svgX": 535.5,
+    "svgY": 350.7
+  },
+  "Embu-Guaçu": {
+    "lat": -23.8297,
+    "lng": -46.8136,
+    "ibge": "3515103",
+    "svgX": 538.9,
+    "svgY": 366.0
+  },
+  "Estrela d'Oeste": {
+    "lat": -20.2875,
+    "lng": -50.4049,
+    "ibge": "3515202",
+    "svgX": 265.3,
+    "svgY": 73.9
+  },
+  "Estrela d'oeste": {
+    "lat": -20.2875,
+    "lng": -50.4049,
+    "ibge": "3515202",
+    "svgX": 265.3,
+    "svgY": 73.9
   },
   "Estrela do Norte": {
     "lat": -22.4859,
@@ -280,12 +357,145 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 98.7,
     "svgY": 260.8
   },
+  "Fernandópolis": {
+    "lat": -20.2806,
+    "lng": -50.2471,
+    "ibge": "3515509",
+    "svgX": 277.3,
+    "svgY": 73.3
+  },
+  "Fernandopolis": {
+    "lat": -20.2806,
+    "lng": -50.2471,
+    "ibge": "3515509",
+    "svgX": 277.3,
+    "svgY": 73.3
+  },
+  "Ferraz de Vasconcelos": {
+    "lat": -23.5411,
+    "lng": -46.371,
+    "ibge": "3515707",
+    "svgX": 572.6,
+    "svgY": 342.2
+  },
+  "Francisco Morato": {
+    "lat": -23.2792,
+    "lng": -46.7448,
+    "ibge": "3516309",
+    "svgX": 544.1,
+    "svgY": 320.6
+  },
+  "Gabriel Monteiro": {
+    "lat": -21.5294,
+    "lng": -50.5573,
+    "ibge": "3516507",
+    "svgX": 253.7,
+    "svgY": 176.3
+  },
+  "Glicério": {
+    "lat": -21.3812,
+    "lng": -50.2123,
+    "ibge": "3517109",
+    "svgX": 280.0,
+    "svgY": 164.1
+  },
+  "Glicerio": {
+    "lat": -21.3812,
+    "lng": -50.2123,
+    "ibge": "3517109",
+    "svgX": 280.0,
+    "svgY": 164.1
+  },
   "Guapiara": {
     "lat": -24.1892,
     "lng": -48.5295,
     "ibge": "3517604",
     "svgX": 408.2,
     "svgY": 395.7
+  },
+  "Guararema": {
+    "lat": -23.4112,
+    "lng": -46.0369,
+    "ibge": "3518305",
+    "svgX": 598.0,
+    "svgY": 331.5
+  },
+  "Guariba": {
+    "lat": -21.3594,
+    "lng": -48.2316,
+    "ibge": "3518602",
+    "svgX": 430.9,
+    "svgY": 162.3
+  },
+  "Guarujá": {
+    "lat": -23.9888,
+    "lng": -46.258,
+    "ibge": "3518701",
+    "svgX": 581.2,
+    "svgY": 379.1
+  },
+  "Guarulhos": {
+    "lat": -23.4538,
+    "lng": -46.5333,
+    "ibge": "3518800",
+    "svgX": 560.2,
+    "svgY": 335.0
+  },
+  "Guzolândia": {
+    "lat": -20.6467,
+    "lng": -50.6645,
+    "ibge": "3518909",
+    "svgX": 245.5,
+    "svgY": 103.5
+  },
+  "Guzolandia": {
+    "lat": -20.6467,
+    "lng": -50.6645,
+    "ibge": "3518909",
+    "svgX": 245.5,
+    "svgY": 103.5
+  },
+  "Hortolândia": {
+    "lat": -22.8529,
+    "lng": -47.2143,
+    "ibge": "3519071",
+    "svgX": 508.4,
+    "svgY": 285.4
+  },
+  "Hortolandia": {
+    "lat": -22.8529,
+    "lng": -47.2143,
+    "ibge": "3519071",
+    "svgX": 508.4,
+    "svgY": 285.4
+  },
+  "Ibiúna": {
+    "lat": -23.6596,
+    "lng": -47.223,
+    "ibge": "3519709",
+    "svgX": 507.7,
+    "svgY": 352.0
+  },
+  "Ibiuna": {
+    "lat": -23.6596,
+    "lng": -47.223,
+    "ibge": "3519709",
+    "svgX": 507.7,
+    "svgY": 352.0
+  },
+  "Iperó": {
+    "lat": -23.3513,
+    "lng": -47.6927,
+    "ibge": "3521002",
+    "svgX": 471.9,
+    "svgY": 326.5
+  },
+  "Ipero": {
+    "lat": -23.3513,
+    "lng": -47.6927,
+    "ibge": "3521002",
+    "svgX": 471.9,
+    "svgY": 326.5
   },
   "Iporanga": {
     "lat": -24.5847,
@@ -294,12 +504,68 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 403.0,
     "svgY": 428.3
   },
+  "Itaí": {
+    "lat": -23.4213,
+    "lng": -49.092,
+    "ibge": "3521804",
+    "svgX": 365.3,
+    "svgY": 332.3
+  },
+  "Itai": {
+    "lat": -23.4213,
+    "lng": -49.092,
+    "ibge": "3521804",
+    "svgX": 365.3,
+    "svgY": 332.3
+  },
   "Itanhaém": {
     "lat": -24.1736,
     "lng": -46.788,
     "ibge": "3522109",
     "svgX": 540.8,
     "svgY": 394.4
+  },
+  "Itapecerica da Serra": {
+    "lat": -23.7161,
+    "lng": -46.8572,
+    "ibge": "3522208",
+    "svgX": 535.6,
+    "svgY": 356.6
+  },
+  "Itaporanga": {
+    "lat": -23.7043,
+    "lng": -49.4819,
+    "ibge": "3522802",
+    "svgX": 335.6,
+    "svgY": 355.7
+  },
+  "Itaquaquecetuba": {
+    "lat": -23.4835,
+    "lng": -46.3457,
+    "ibge": "3523107",
+    "svgX": 574.5,
+    "svgY": 337.5
+  },
+  "Itupeva": {
+    "lat": -23.1526,
+    "lng": -47.0593,
+    "ibge": "3524006",
+    "svgX": 520.2,
+    "svgY": 310.2
+  },
+  "Jaborandi": {
+    "lat": -20.6884,
+    "lng": -48.4112,
+    "ibge": "3524204",
+    "svgX": 417.2,
+    "svgY": 106.9
+  },
+  "Jales": {
+    "lat": -20.2672,
+    "lng": -50.5494,
+    "ibge": "3524808",
+    "svgX": 254.3,
+    "svgY": 72.2
   },
   "Juquiá": {
     "lat": -24.3101,
@@ -329,12 +595,33 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 667.9,
     "svgY": 275.6
   },
+  "Magda": {
+    "lat": -20.6445,
+    "lng": -50.2305,
+    "ibge": "3528304",
+    "svgX": 278.6,
+    "svgY": 103.3
+  },
   "Mairiporã": {
     "lat": -23.3171,
     "lng": -46.5897,
     "ibge": "3528502",
     "svgX": 555.9,
     "svgY": 323.7
+  },
+  "Maracaí": {
+    "lat": -22.6149,
+    "lng": -50.6713,
+    "ibge": "3528809",
+    "svgX": 245.0,
+    "svgY": 265.8
+  },
+  "Maracai": {
+    "lat": -22.6149,
+    "lng": -50.6713,
+    "ibge": "3528809",
+    "svgX": 245.0,
+    "svgY": 265.8
   },
   "Mauá": {
     "lat": -23.6677,
@@ -343,12 +630,33 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 565.7,
     "svgY": 352.6
   },
+  "Mesópolis": {
+    "lat": -19.9684,
+    "lng": -50.6326,
+    "ibge": "3529658",
+    "svgX": 248.0,
+    "svgY": 47.5
+  },
+  "Mesopolis": {
+    "lat": -19.9684,
+    "lng": -50.6326,
+    "ibge": "3529658",
+    "svgX": 248.0,
+    "svgY": 47.5
+  },
   "Mirante do Paranapanema": {
     "lat": -22.2904,
     "lng": -51.9084,
     "ibge": "3530201",
     "svgX": 150.8,
     "svgY": 239.1
+  },
+  "Mogi das Cruzes": {
+    "lat": -23.5208,
+    "lng": -46.1854,
+    "ibge": "3530607",
+    "svgX": 586.7,
+    "svgY": 340.5
   },
   "Mongaguá": {
     "lat": -24.0809,
@@ -357,6 +665,20 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 553.1,
     "svgY": 386.7
   },
+  "Monte Alto": {
+    "lat": -21.2655,
+    "lng": -48.4971,
+    "ibge": "3531308",
+    "svgX": 410.6,
+    "svgY": 154.5
+  },
+  "Monte Mor": {
+    "lat": -22.945,
+    "lng": -47.3122,
+    "ibge": "3531803",
+    "svgX": 500.9,
+    "svgY": 293.0
+  },
   "Narandiba": {
     "lat": -22.4057,
     "lng": -51.5274,
@@ -364,12 +686,124 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 179.8,
     "svgY": 248.6
   },
+  "Nova Campina": {
+    "lat": -24.1224,
+    "lng": -48.9022,
+    "ibge": "3532827",
+    "svgX": 379.8,
+    "svgY": 390.1
+  },
+  "Nova Canaã Paulista": {
+    "lat": -20.3836,
+    "lng": -50.9483,
+    "ibge": "3532843",
+    "svgX": 223.9,
+    "svgY": 81.8
+  },
+  "Nova Canaa Paulista": {
+    "lat": -20.3836,
+    "lng": -50.9483,
+    "ibge": "3532843",
+    "svgX": 223.9,
+    "svgY": 81.8
+  },
+  "Nova Granada": {
+    "lat": -20.5321,
+    "lng": -49.3123,
+    "ibge": "3533007",
+    "svgX": 348.5,
+    "svgY": 94.0
+  },
+  "Novo Horizonte": {
+    "lat": -21.4651,
+    "lng": -49.2234,
+    "ibge": "3533502",
+    "svgX": 355.3,
+    "svgY": 171.0
+  },
+  "Óleo": {
+    "lat": -22.9435,
+    "lng": -49.3419,
+    "ibge": "3533809",
+    "svgX": 346.3,
+    "svgY": 292.9
+  },
+  "Oleo": {
+    "lat": -22.9435,
+    "lng": -49.3419,
+    "ibge": "3533809",
+    "svgX": 346.3,
+    "svgY": 292.9
+  },
+  "Osasco": {
+    "lat": -23.5324,
+    "lng": -46.7916,
+    "ibge": "3534401",
+    "svgX": 540.5,
+    "svgY": 341.5
+  },
+  "Oscar Bressane": {
+    "lat": -22.3149,
+    "lng": -50.2811,
+    "ibge": "3534500",
+    "svgX": 274.7,
+    "svgY": 241.1
+  },
+  "Ouroeste": {
+    "lat": -20.0061,
+    "lng": -50.3768,
+    "ibge": "3534757",
+    "svgX": 267.5,
+    "svgY": 50.7
+  },
+  "Paraguaçu Paulista": {
+    "lat": -22.4114,
+    "lng": -50.5732,
+    "ibge": "3535507",
+    "svgX": 252.5,
+    "svgY": 249.0
+  },
+  "Paranapuã": {
+    "lat": -20.1048,
+    "lng": -50.5886,
+    "ibge": "3535903",
+    "svgX": 251.3,
+    "svgY": 58.8
+  },
+  "Paranapua": {
+    "lat": -20.1048,
+    "lng": -50.5886,
+    "ibge": "3535903",
+    "svgX": 251.3,
+    "svgY": 58.8
+  },
+  "Pardinho": {
+    "lat": -23.0841,
+    "lng": -48.3679,
+    "ibge": "3536109",
+    "svgX": 420.5,
+    "svgY": 304.5
+  },
   "Pariquera-Açu": {
     "lat": -24.7147,
     "lng": -47.8742,
     "ibge": "3536208",
     "svgX": 458.1,
     "svgY": 439.0
+  },
+  "Paulistânia": {
+    "lat": -22.5768,
+    "lng": -49.4008,
+    "ibge": "3536570",
+    "svgX": 341.8,
+    "svgY": 262.7
+  },
+  "Paulistania": {
+    "lat": -22.5768,
+    "lng": -49.4008,
+    "ibge": "3536570",
+    "svgX": 341.8,
+    "svgY": 262.7
   },
   "Pederneiras": {
     "lat": -22.3511,
@@ -392,12 +826,61 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 164.5,
     "svgY": 204.8
   },
+  "Piracaia": {
+    "lat": -23.0525,
+    "lng": -46.3594,
+    "ibge": "3538600",
+    "svgX": 573.5,
+    "svgY": 301.9
+  },
+  "Pirapora do Bom Jesus": {
+    "lat": -23.3965,
+    "lng": -46.9991,
+    "ibge": "3539103",
+    "svgX": 524.7,
+    "svgY": 330.3
+  },
+  "Piratininga": {
+    "lat": -22.4142,
+    "lng": -49.1339,
+    "ibge": "3539400",
+    "svgX": 362.1,
+    "svgY": 249.3
+  },
+  "Poloni": {
+    "lat": -20.7829,
+    "lng": -49.8258,
+    "ibge": "3539905",
+    "svgX": 309.4,
+    "svgY": 114.7
+  },
+  "Pongaí": {
+    "lat": -21.7396,
+    "lng": -49.3604,
+    "ibge": "3540101",
+    "svgX": 344.9,
+    "svgY": 193.6
+  },
+  "Pongai": {
+    "lat": -21.7396,
+    "lng": -49.3604,
+    "ibge": "3540101",
+    "svgX": 344.9,
+    "svgY": 193.6
+  },
   "Pracinha": {
     "lat": -21.8496,
     "lng": -51.0868,
     "ibge": "3540853",
     "svgX": 213.4,
     "svgY": 202.7
+  },
+  "Presidente Epitácio": {
+    "lat": -21.7651,
+    "lng": -52.1111,
+    "ibge": "3541307",
+    "svgX": 135.4,
+    "svgY": 195.7
   },
   "Presidente Prudente": {
     "lat": -22.1207,
@@ -406,6 +889,13 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 190.1,
     "svgY": 225.1
   },
+  "Quintana": {
+    "lat": -22.0692,
+    "lng": -50.307,
+    "ibge": "3542008",
+    "svgX": 272.8,
+    "svgY": 220.8
+  },
   "Registro": {
     "lat": -24.4979,
     "lng": -47.8449,
@@ -413,12 +903,47 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 460.3,
     "svgY": 421.1
   },
+  "Ribeirão dos Índios": {
+    "lat": -21.8382,
+    "lng": -51.6103,
+    "ibge": "3543238",
+    "svgX": 173.5,
+    "svgY": 201.8
+  },
+  "Ribeirao dos Indios": {
+    "lat": -21.8382,
+    "lng": -51.6103,
+    "ibge": "3543238",
+    "svgX": 173.5,
+    "svgY": 201.8
+  },
   "Ribeirão Grande": {
     "lat": -24.1011,
     "lng": -48.3679,
     "ibge": "3543253",
     "svgX": 420.5,
     "svgY": 388.4
+  },
+  "Riversul": {
+    "lat": -23.829,
+    "lng": -49.429,
+    "ibge": "3543501",
+    "svgX": 339.7,
+    "svgY": 365.9
+  },
+  "Roseira": {
+    "lat": -22.8938,
+    "lng": -45.307,
+    "ibge": "3544301",
+    "svgX": 653.6,
+    "svgY": 288.8
+  },
+  "Sagres": {
+    "lat": -21.8823,
+    "lng": -50.9594,
+    "ibge": "3544707",
+    "svgX": 223.1,
+    "svgY": 205.4
   },
   "Salesópolis": {
     "lat": -23.5288,
@@ -434,6 +959,13 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 480.9,
     "svgY": 351.0
   },
+  "Santa Cruz do Rio Pardo": {
+    "lat": -22.8988,
+    "lng": -49.6354,
+    "ibge": "3546405",
+    "svgX": 323.9,
+    "svgY": 289.2
+  },
   "Santo André": {
     "lat": -23.6737,
     "lng": -46.5432,
@@ -448,19 +980,12 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 190.1,
     "svgY": 202.5
   },
-  "São Bernardo do Campo": {
-    "lat": -23.6914,
-    "lng": -46.5646,
-    "ibge": "3548708",
-    "svgX": 557.8,
-    "svgY": 354.6
-  },
-  "São Roque": {
-    "lat": -23.5226,
-    "lng": -47.1357,
-    "ibge": "3550605",
-    "svgX": 514.3,
-    "svgY": 340.7
+  "Santos": {
+    "lat": -23.9535,
+    "lng": -46.335,
+    "ibge": "3548500",
+    "svgX": 575.3,
+    "svgY": 376.2
   },
   "Serra Negra": {
     "lat": -22.6139,
@@ -469,12 +994,75 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 547.3,
     "svgY": 265.7
   },
-  "Tapiraí": {
-    "lat": -23.9612,
-    "lng": -47.5062,
-    "ibge": "3553500",
-    "svgX": 486.1,
-    "svgY": 376.8
+  "Sud Mennucci": {
+    "lat": -20.6872,
+    "lng": -50.9238,
+    "ibge": "3552304",
+    "svgX": 225.8,
+    "svgY": 106.8
+  },
+  "Suzano": {
+    "lat": -23.5448,
+    "lng": -46.3112,
+    "ibge": "3552502",
+    "svgX": 577.1,
+    "svgY": 342.5
+  },
+  "São Bernardo do Campo": {
+    "lat": -23.6914,
+    "lng": -46.5646,
+    "ibge": "3548708",
+    "svgX": 557.8,
+    "svgY": 354.6
+  },
+  "São José dos Campos": {
+    "lat": -23.1896,
+    "lng": -45.8841,
+    "ibge": "3549904",
+    "svgX": 609.7,
+    "svgY": 313.2
+  },
+  "São Lourenço da Serra": {
+    "lat": -23.8491,
+    "lng": -46.9432,
+    "ibge": "3549953",
+    "svgX": 529.0,
+    "svgY": 367.6
+  },
+  "São Manuel": {
+    "lat": -22.7321,
+    "lng": -48.5723,
+    "ibge": "3550100",
+    "svgX": 404.9,
+    "svgY": 275.5
+  },
+  "São Paulo": {
+    "lat": -23.5329,
+    "lng": -46.6395,
+    "ibge": "3550308",
+    "svgX": 552.1,
+    "svgY": 341.5
+  },
+  "São Roque": {
+    "lat": -23.5226,
+    "lng": -47.1357,
+    "ibge": "3550605",
+    "svgX": 514.3,
+    "svgY": 340.7
+  },
+  "São Sebastião": {
+    "lat": -23.7951,
+    "lng": -45.4143,
+    "ibge": "3550704",
+    "svgX": 645.5,
+    "svgY": 363.2
+  },
+  "São Vicente": {
+    "lat": -23.9574,
+    "lng": -46.3883,
+    "ibge": "3551009",
+    "svgX": 571.3,
+    "svgY": 376.5
   },
   "Tapiratiba": {
     "lat": -21.4713,
@@ -483,11 +1071,151 @@ export const ECOLI_CITY_GEO: Record<string, CityGeoInfo> = {
     "svgX": 544.1,
     "svgY": 171.5
   },
+  "Tapiraí": {
+    "lat": -23.9612,
+    "lng": -47.5062,
+    "ibge": "3553500",
+    "svgX": 486.1,
+    "svgY": 376.8
+  },
+  "Taquarituba": {
+    "lat": -23.5307,
+    "lng": -49.241,
+    "ibge": "3553807",
+    "svgX": 354.0,
+    "svgY": 341.3
+  },
+  "Taquarivaí": {
+    "lat": -23.9211,
+    "lng": -48.6948,
+    "ibge": "3553856",
+    "svgX": 395.6,
+    "svgY": 373.5
+  },
+  "Taquarivai": {
+    "lat": -23.9211,
+    "lng": -48.6948,
+    "ibge": "3553856",
+    "svgX": 395.6,
+    "svgY": 373.5
+  },
+  "Tatuí": {
+    "lat": -23.3487,
+    "lng": -47.8461,
+    "ibge": "3554003",
+    "svgX": 460.2,
+    "svgY": 326.3
+  },
+  "Taubaté": {
+    "lat": -23.0104,
+    "lng": -45.5593,
+    "ibge": "3554102",
+    "svgX": 634.4,
+    "svgY": 298.4
+  },
+  "Timburi": {
+    "lat": -23.2057,
+    "lng": -49.6096,
+    "ibge": "3554607",
+    "svgX": 325.9,
+    "svgY": 314.5
+  },
+  "Tremembé": {
+    "lat": -22.9571,
+    "lng": -45.5475,
+    "ibge": "3554805",
+    "svgX": 635.3,
+    "svgY": 294.0
+  },
+  "Tremembe": {
+    "lat": -22.9571,
+    "lng": -45.5475,
+    "ibge": "3554805",
+    "svgX": 635.3,
+    "svgY": 294.0
+  },
+  "Três Fronteiras": {
+    "lat": -20.2344,
+    "lng": -50.8905,
+    "ibge": "3554904",
+    "svgX": 228.3,
+    "svgY": 69.5
+  },
+  "Tres Fronteiras": {
+    "lat": -20.2344,
+    "lng": -50.8905,
+    "ibge": "3554904",
+    "svgX": 228.3,
+    "svgY": 69.5
+  },
+  "Tupã": {
+    "lat": -21.9335,
+    "lng": -50.5191,
+    "ibge": "3555000",
+    "svgX": 256.6,
+    "svgY": 209.6
+  },
+  "Tupa": {
+    "lat": -21.9335,
+    "lng": -50.5191,
+    "ibge": "3555000",
+    "svgX": 256.6,
+    "svgY": 209.6
+  },
+  "Turiúba": {
+    "lat": -20.9428,
+    "lng": -50.1135,
+    "ibge": "3555208",
+    "svgX": 287.5,
+    "svgY": 127.9
+  },
+  "Turiuba": {
+    "lat": -20.9428,
+    "lng": -50.1135,
+    "ibge": "3555208",
+    "svgX": 287.5,
+    "svgY": 127.9
+  },
   "Ubatuba": {
     "lat": -23.4332,
     "lng": -45.0834,
     "ibge": "3555406",
     "svgX": 670.7,
     "svgY": 333.3
+  },
+  "União Paulista": {
+    "lat": -20.8862,
+    "lng": -49.9025,
+    "ibge": "3555703",
+    "svgX": 303.6,
+    "svgY": 123.2
+  },
+  "Uniao Paulista": {
+    "lat": -20.8862,
+    "lng": -49.9025,
+    "ibge": "3555703",
+    "svgX": 303.6,
+    "svgY": 123.2
+  },
+  "Urânia": {
+    "lat": -20.2455,
+    "lng": -50.6455,
+    "ibge": "3555802",
+    "svgX": 247.0,
+    "svgY": 70.4
+  },
+  "Urania": {
+    "lat": -20.2455,
+    "lng": -50.6455,
+    "ibge": "3555802",
+    "svgX": 247.0,
+    "svgY": 70.4
+  },
+  "Várzea Paulista": {
+    "lat": -23.2136,
+    "lng": -46.8234,
+    "ibge": "3556503",
+    "svgX": 538.1,
+    "svgY": 315.2
   }
 };

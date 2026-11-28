@@ -10,6 +10,7 @@ import {
   Minimize2,
   Navigation,
   Repeat,
+  Sparkles,
   X,
 } from "lucide-react";
 import type { EcoliRecord } from "@/lib/ecoli-data";
@@ -19,25 +20,38 @@ import {
   type CityGeoInfo,
 } from "@/lib/ecoli-geo";
 
+export interface MapDisplayRecord extends EcoliRecord {
+  fonte?: string;
+  tipo_do_local?: string;
+  ponto_da_coleta?: string;
+  periodo?: string;
+  entre_as_68_cidades?: boolean;
+  endereco_aproximado?: boolean;
+}
+
 export interface CityMapSummary {
   cidade: string;
   count: number;
   schools: number;
   repeated: number;
-  records: EcoliRecord[];
+  isNewVigilanciaCity: boolean;
+  records: MapDisplayRecord[];
   geo: CityGeoInfo;
 }
 
 interface EcoliMapProps {
-  records: EcoliRecord[];
+  records: MapDisplayRecord[];
   selectedCity: string;
   onSelectCity: (cidade: string) => void;
+  datasetMode?: "sabesp" | "vigilancia" | "todas";
 }
 
-function cleanAddressForMapsQuery(ponto: string, cidade: string): string {
-  // Remove leading Sabesp point code (e.g. "001-RE-012 ", "113RE012 ", "225-FN/RE1015 ")
+export function cleanAddressForMapsQuery(ponto: string, cidade: string): string {
   const withoutCode = ponto
     .replace(/^([0-9]{3}[-/A-Z0-9.]+|RE[0-9]+)\s+/i, "")
+    .replace(/,\s*altura do nº\s*(\d+)/gi, ", $1")
+    .replace(/,\s*altura dos nºs 1 a 99/gi, "")
+    .replace(/,\s*número não informado/gi, "")
     .replace(/\*/g, "")
     .replace(/\bU\.M\.A\.?\b/gi, "")
     .replace(/\bVISA\b/gi, "")
@@ -46,7 +60,7 @@ function cleanAddressForMapsQuery(ponto: string, cidade: string): string {
   return `${withoutCode}, ${cidade} - SP, Brasil`;
 }
 
-function buildGoogleMapsSearchUrl(ponto: string, cidade: string): string {
+export function buildGoogleMapsSearchUrl(ponto: string, cidade: string): string {
   const q = cleanAddressForMapsQuery(ponto, cidade);
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
@@ -60,8 +74,11 @@ const REFERENCE_LABELS = [
   "Assis",
   "Apiaí",
   "Santos",
-  "Guariba",
-  "Pederneiras",
+  "Iperó",
+  "Bragança Paulista",
+  "Santo André",
+  "Mauá",
+  "Fernandópolis",
   "Ubatuba",
 ];
 
@@ -69,12 +86,12 @@ export function EcoliMap({
   records,
   selectedCity,
   onSelectCity,
+  datasetMode = "sabesp",
 }: EcoliMapProps) {
   const [mapMode, setMapMode] = useState<"vetorial" | "ruas">("vetorial");
   const [zoomRmsp, setZoomRmsp] = useState(false);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
 
-  // Agrega os registros ativos (respeitando filtros de mês/busca/recorte) por cidade
   const citiesOnMap = useMemo<CityMapSummary[]>(() => {
     const byCity = new Map<string, CityMapSummary>();
 
@@ -87,35 +104,37 @@ export function EcoliMap({
         count: 0,
         schools: 0,
         repeated: 0,
+        isNewVigilanciaCity: r.entre_as_68_cidades === false,
         records: [],
         geo,
       };
       existing.count++;
       if (r.endereco_de_escola_ou_creche) existing.schools++;
       if (r.registros_no_mesmo_ponto > 1) existing.repeated++;
+      if (r.entre_as_68_cidades === false) {
+        existing.isNewVigilanciaCity = true;
+      }
       existing.records.push(r);
       byCity.set(r.cidade, existing);
     }
 
-    // Ordena das menores bolhas para as maiores na renderização SVG, mas mantém a selecionada por cima
     return Array.from(byCity.values()).sort((a, b) => a.count - b.count);
   }, [records]);
 
   const activeCityData = useMemo(() => {
+    const defaultHighlight =
+      datasetMode === "vigilancia" ? "Iperó" : "São Paulo";
     const target =
       selectedCity !== "todas"
         ? selectedCity
-        : hoveredCity ?? "São Paulo";
+        : hoveredCity ?? defaultHighlight;
     return (
       citiesOnMap.find((c) => c.cidade === target) ??
       citiesOnMap[citiesOnMap.length - 1] ??
       null
     );
-  }, [citiesOnMap, selectedCity, hoveredCity]);
+  }, [citiesOnMap, selectedCity, hoveredCity, datasetMode]);
 
-  // ViewBox dinâmico para permitir zoom na Grande SP + Litoral + Vale
-  // Estado completo: "0 0 800 520"
-  // Grande SP / Litoral / Vale: recorte focado no sudeste/leste do estado
   const currentViewBox = zoomRmsp ? "415 245 275 215" : "0 0 800 520";
   const strokeScale = zoomRmsp ? 0.45 : 1;
 
@@ -125,10 +144,22 @@ export function EcoliMap({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-[color:var(--cream-deep)]/65 px-5 py-4 md:px-7">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--brick)]">
-            Distribuição geográfica · Malha oficial IBGE
+            Distribuição geográfica · {citiesOnMap.length} municípios no mapa
           </span>
           <h2 className="mt-0.5 text-2xl md:text-3xl">
-            Mapa das cidades e pontos com registro de <em>E. coli</em>
+            {datasetMode === "vigilancia" ? (
+              <>
+                Mapa das coletas da <em>Vigilância Sanitária</em> na rede Sabesp
+              </>
+            ) : datasetMode === "todas" ? (
+              <>
+                Mapa consolidado: <em>140 municípios</em> (Sabesp + Vigilância)
+              </>
+            ) : (
+              <>
+                Mapa das 68 cidades do controle da <em>Sabesp</em>
+              </>
+            )}
           </h2>
         </div>
 
@@ -163,7 +194,7 @@ export function EcoliMap({
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              Mapa Navegável (Zoom)
+              Mapa Navegável (OpenStreetMap)
             </button>
           </div>
 
@@ -228,7 +259,6 @@ export function EcoliMap({
                   </filter>
                 </defs>
 
-                {/* Fundo suave */}
                 <rect
                   x="0"
                   y="0"
@@ -237,7 +267,6 @@ export function EcoliMap({
                   fill="url(#spMapBg)"
                 />
 
-                {/* Grade geográfica sutil */}
                 <g
                   stroke="#46571f"
                   strokeOpacity="0.08"
@@ -252,7 +281,6 @@ export function EcoliMap({
                   <line x1="600" y1="0" x2="600" y2="520" />
                 </g>
 
-                {/* Polígono oficial do Estado de São Paulo (IBGE) */}
                 <g filter="url(#spDropShadow)">
                   {SP_STATE_SVG_PATHS.map((d, idx) => (
                     <path
@@ -266,37 +294,38 @@ export function EcoliMap({
                   ))}
                 </g>
 
-                {/* Marcadores das 68 cidades */}
                 {citiesOnMap.map((city) => {
                   const isSelected = selectedCity === city.cidade;
                   const isHovered = hoveredCity === city.cidade;
                   const hasSchool = city.schools > 0;
 
-                  // Raio proporcional à quantidade de amostras (1 a 21)
                   const baseRadius =
                     city.count >= 20
                       ? 17
-                      : city.count >= 7
-                        ? 12.5
-                        : city.count >= 3
-                          ? 9.5
-                          : city.count === 2
-                            ? 7.5
-                            : 6;
+                      : city.count >= 9
+                        ? 13.5
+                        : city.count >= 4
+                          ? 10.5
+                          : city.count >= 2
+                            ? 7.8
+                            : 5.8;
                   const r = baseRadius * (zoomRmsp ? 0.52 : 1);
 
                   const fillColor = hasSchool
-                    ? "#ee7e2b" // Terracota para cidades com escola/creche
-                    : city.count > 1
-                      ? "#801a17" // Vinho para múltiplos registros
-                      : "#46571f"; // Oliva para 1 registro
+                    ? "#ee7e2b" // Terracota para escola/creche
+                    : datasetMode !== "sabesp" && city.isNewVigilanciaCity
+                      ? "#183a71" // Azul-marinho para cidade nova descoberta na Vigilância
+                      : city.count > 1
+                        ? "#801a17" // Vinho para múltiplos registros
+                        : "#46571f"; // Oliva para 1 registro
 
                   const showLabel =
                     isSelected ||
                     isHovered ||
                     (zoomRmsp
                       ? city.count >= 2 || hasSchool
-                      : REFERENCE_LABELS.includes(city.cidade));
+                      : REFERENCE_LABELS.includes(city.cidade) ||
+                        city.count >= 6);
 
                   return (
                     <g
@@ -332,7 +361,6 @@ export function EcoliMap({
                         }
                       }}
                     >
-                      {/* Halo externo quando selecionada ou com escola */}
                       {(isSelected || isHovered || hasSchool) && (
                         <circle
                           r={r + (isSelected ? 5.5 : 3.2) * strokeScale}
@@ -343,7 +371,6 @@ export function EcoliMap({
                         />
                       )}
 
-                      {/* Círculo principal do município */}
                       <circle
                         r={r}
                         fill={fillColor}
@@ -352,7 +379,6 @@ export function EcoliMap({
                         strokeWidth={1.5 * strokeScale}
                       />
 
-                      {/* Número dentro da bolha para cidades com >= 2 amostras */}
                       {city.count >= 2 && (
                         <text
                           textAnchor="middle"
@@ -369,7 +395,6 @@ export function EcoliMap({
                         </text>
                       )}
 
-                      {/* Rótulo da cidade */}
                       {showLabel && (
                         <g
                           transform={`translate(0, ${
@@ -409,7 +434,6 @@ export function EcoliMap({
                 })}
               </svg>
 
-              {/* Botão flutuante de reset quando uma cidade está selecionada */}
               {selectedCity !== "todas" && (
                 <button
                   type="button"
@@ -426,6 +450,7 @@ export function EcoliMap({
               cities={citiesOnMap}
               selectedCity={selectedCity}
               onSelectCity={onSelectCity}
+              datasetMode={datasetMode}
             />
           )}
 
@@ -434,11 +459,17 @@ export function EcoliMap({
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-2 font-semibold text-foreground">
                 <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#ee7e2b] ring-2 ring-[#ee7e2b]/40" />
-                Com registro em escola/creche (15 cidades)
+                Com registro em escola/creche
               </span>
+              {datasetMode !== "sabesp" && (
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#183a71]">
+                  <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#183a71]" />
+                  Nova cidade descoberta na Vigilância (fora das 68)
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#801a17]" />
-                2 ou mais registros
+                2+ registros (entre as 68)
               </span>
               <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <span className="inline-block h-3 w-3 rounded-full bg-[#46571f]" />
@@ -463,6 +494,12 @@ export function EcoliMap({
                         ? "Município selecionado"
                         : "Município em destaque no mapa"}
                     </span>
+                    {activeCityData.isNewVigilanciaCity && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--navy)]/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[color:var(--navy)]">
+                        <Sparkles className="h-3 w-3" />
+                        Fora da lista das 68 da Sabesp
+                      </span>
+                    )}
                     <span className="text-[11px] text-muted-foreground">
                       IBGE {activeCityData.geo.ibge}
                     </span>
@@ -503,14 +540,29 @@ export function EcoliMap({
                   );
                   return (
                     <div
-                      key={rec.id}
+                      key={`${rec.fonte ?? "sabesp"}-${rec.id}`}
                       className="rounded-xl border border-border bg-[color:var(--cream)]/45 p-3.5 text-xs transition-colors hover:bg-[color:var(--cream)]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wine)]/10 px-2 py-0.5 font-bold text-[color:var(--wine)]">
-                          <Calendar className="h-3 w-3" />
-                          {rec.data_coleta}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wine)]/10 px-2 py-0.5 font-bold text-[color:var(--wine)]">
+                            <Calendar className="h-3 w-3" />
+                            {rec.data_coleta}
+                          </span>
+                          {rec.fonte && (
+                            <span
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                                rec.fonte.includes("Vigilância")
+                                  ? "bg-[color:var(--navy)]/12 text-[color:var(--navy)]"
+                                  : "bg-[color:var(--olive)]/15 text-[color:var(--olive-deep)]"
+                              }`}
+                            >
+                              {rec.fonte.includes("Vigilância")
+                                ? "Vigilância Sanitária"
+                                : "Controle Sabesp"}
+                            </span>
+                          )}
+                        </div>
                         <span className="text-[11px] font-medium text-muted-foreground">
                           {rec.sistema_de_abastecimento} · Zona {rec.zona}
                         </span>
@@ -521,10 +573,27 @@ export function EcoliMap({
                         <span>{rec.ponto_de_coleta}</span>
                       </p>
 
-                      <p className="mt-1.5 pl-5 text-[11px] text-muted-foreground">
-                        <strong>Providência:</strong>{" "}
-                        {rec.providencia_registrada}
-                      </p>
+                      {rec.ponto_da_coleta || rec.tipo_do_local ? (
+                        <p className="mt-1 pl-5 text-[11px] text-muted-foreground">
+                          {rec.tipo_do_local &&
+                          rec.tipo_do_local !== "não informado" ? (
+                            <>
+                              <strong>Tipo do local:</strong>{" "}
+                              {rec.tipo_do_local} ·{" "}
+                            </>
+                          ) : null}
+                          {rec.ponto_da_coleta ? (
+                            <>
+                              <strong>Ponto:</strong> {rec.ponto_da_coleta}
+                            </>
+                          ) : null}
+                        </p>
+                      ) : (
+                        <p className="mt-1.5 pl-5 text-[11px] text-muted-foreground">
+                          <strong>Providência:</strong>{" "}
+                          {rec.providencia_registrada}
+                        </p>
+                      )}
 
                       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 pl-5">
                         <div className="flex flex-wrap gap-1.5">
@@ -563,7 +632,6 @@ export function EcoliMap({
             </div>
           )}
 
-          {/* Rodapé do painel lateral */}
           {activeCityData && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
               {selectedCity !== activeCityData.cidade ? (
@@ -582,7 +650,7 @@ export function EcoliMap({
                   className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-[color:var(--cream)] px-4 py-2 text-xs font-bold text-foreground hover:bg-[color:var(--cream-deep)]"
                 >
                   <X className="h-3.5 w-3.5" />
-                  Mostrar todas as 68 cidades
+                  Mostrar todas as cidades
                 </button>
               )}
 
@@ -590,7 +658,7 @@ export function EcoliMap({
                 href="#consulta-enderecos"
                 className="text-xs font-bold text-[color:var(--olive)] hover:underline"
               >
-                Ver na tabela completa ↓
+                Ver na listagem completa ↓
               </a>
             </div>
           )}
@@ -601,17 +669,18 @@ export function EcoliMap({
 }
 
 /**
- * Mapa interativo navegável (Leaflet + CartoDB Positron / OpenStreetMap)
- * Carregado sob demanda no cliente quando o usuário alterna para "Mapa Navegável (Zoom)".
+ * Mapa interativo navegável usando tiles oficiais do OpenStreetMap (100% gratuito e sem marca d'água / API Key).
  */
 function LeafletInteractiveMap({
   cities,
   selectedCity,
   onSelectCity,
+  datasetMode,
 }: {
   cities: CityMapSummary[];
   selectedCity: string;
   onSelectCity: (c: string) => void;
+  datasetMode: "sabesp" | "vigilancia" | "todas";
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -621,7 +690,6 @@ function LeafletInteractiveMap({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Injeta CSS do Leaflet uma única vez
     if (!document.getElementById("leaflet-css-cdn")) {
       const link = document.createElement("link");
       link.id = "leaflet-css-cdn";
@@ -640,15 +708,11 @@ function LeafletInteractiveMap({
         scrollWheelZoom: true,
       });
 
-      L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-        {
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: "abcd",
-          maxZoom: 19,
-        },
-      ).addTo(map);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+      }).addTo(map);
 
       markersLayerRef.current = L.layerGroup().addTo(map);
       mapInstanceRef.current = map;
@@ -675,7 +739,6 @@ function LeafletInteractiveMap({
     }
   }, []);
 
-  // Cleanup na desmontagem
   useEffect(() => {
     return () => {
       if (mapInstanceRef.current) {
@@ -685,7 +748,6 @@ function LeafletInteractiveMap({
     };
   }, []);
 
-  // Atualiza marcadores quando filtros ou cidade selecionada mudam
   useEffect(() => {
     const L = (window as any).L;
     const map = mapInstanceRef.current;
@@ -699,9 +761,11 @@ function LeafletInteractiveMap({
       const hasSchool = city.schools > 0;
       const color = hasSchool
         ? "#ee7e2b"
-        : city.count > 1
-          ? "#801a17"
-          : "#46571f";
+        : datasetMode !== "sabesp" && city.isNewVigilanciaCity
+          ? "#183a71"
+          : city.count > 1
+            ? "#801a17"
+            : "#46571f";
       const radius =
         city.count >= 20
           ? 18
@@ -725,6 +789,10 @@ function LeafletInteractiveMap({
       marker.bindTooltip(
         `<strong>${city.cidade}</strong>: ${city.count} registro(s)${
           hasSchool ? `<br/>★ ${city.schools} em escola/creche` : ""
+        }${
+          city.isNewVigilanciaCity
+            ? `<br/>Novo município (Vigilância Sanitária)`
+            : ""
         }`,
         { direction: "top" },
       );
@@ -744,7 +812,7 @@ function LeafletInteractiveMap({
     } else {
       map.flyTo([-22.65, -48.3], 7, { duration: 0.6 });
     }
-  }, [ready, cities, selectedCity, onSelectCity]);
+  }, [ready, cities, selectedCity, onSelectCity, datasetMode]);
 
   return (
     <div className="relative">
@@ -754,7 +822,7 @@ function LeafletInteractiveMap({
       />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-[#f6efd8]/90 text-sm font-semibold text-muted-foreground">
-          Carregando mapa navegável...
+          Carregando mapa OpenStreetMap...
         </div>
       )}
     </div>
