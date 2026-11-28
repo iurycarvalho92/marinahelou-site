@@ -3,10 +3,10 @@ import { useMemo, useState } from "react";
 import {
   AlertCircle,
   ArrowUpDown,
-  Building2,
   Calendar,
   Download,
   Droplets,
+  ExternalLink,
   FileSpreadsheet,
   Filter,
   GraduationCap,
@@ -19,6 +19,7 @@ import {
   Table as TableIcon,
   X,
 } from "lucide-react";
+import { EcoliMap } from "@/components/EcoliMap";
 import { Estrela, Folha } from "@/components/Ornaments";
 import {
   ECOLI_RECORDS,
@@ -86,6 +87,19 @@ function splitPointCode(ponto: string): { code: string | null; address: string }
     return { code: null, address: ponto };
   }
   return { code: match[1], address: match[2] };
+}
+
+function getStreetMapUrl(ponto: string, cidade: string): string {
+  const cleaned = ponto
+    .replace(/^([0-9]{3}[-/A-Z0-9.]+|RE[0-9]+)\s+/i, "")
+    .replace(/\*/g, "")
+    .replace(/\bU\.M\.A\.?\b/gi, "")
+    .replace(/\bVISA\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${cleaned}, ${cidade} - SP, Brasil`,
+  )}`;
 }
 
 function EcoliPage() {
@@ -503,9 +517,41 @@ function EcoliPage() {
         </div>
       </section>
 
-      {/* GRÁFICO MENSAL + PANORAMA DAS 68 CIDADES */}
-      <section className="band-sand border-b border-border">
+      {/* MAPA INTERATIVO + GRÁFICO MENSAL + PANORAMA DAS 68 CIDADES */}
+      <section id="mapa-ecoli" className="band-sand border-b border-border scroll-mt-20">
         <div className="container-page py-12 md:py-16">
+          {/* Mapa Interativo do Estado de São Paulo */}
+          <div className="mb-8">
+            <EcoliMap
+              records={
+                selectedCity === "todas"
+                  ? filteredRecords
+                  : ECOLI_RECORDS.filter((r) => {
+                      if (selectedMonth !== "todos" && r.mes !== selectedMonth)
+                        return false;
+                      if (
+                        quickFilter === "escolas" &&
+                        !r.endereco_de_escola_ou_creche
+                      )
+                        return false;
+                      if (
+                        quickFilter === "repetidos" &&
+                        r.registros_no_mesmo_ponto <= 1
+                      )
+                        return false;
+                      if (
+                        quickFilter === "sem_recoleta" &&
+                        mentionsRecoleta(r.providencia_registrada)
+                      )
+                        return false;
+                      return true;
+                    })
+              }
+              selectedCity={selectedCity}
+              onSelectCity={setSelectedCity}
+            />
+          </div>
+
           <div className="grid gap-8 lg:grid-cols-[1fr_1.35fr]">
             {/* Evolução mensal */}
             <div className="card-soft p-6 md:p-7">
@@ -1042,14 +1088,28 @@ function EcoliPage() {
                                 <p className="text-sm font-semibold leading-snug text-foreground">
                                   {address}
                                 </p>
-                                {code && (
-                                  <p className="mt-1 text-xs text-muted-foreground">
-                                    Código do ponto Sabesp:{" "}
-                                    <code className="rounded bg-[color:var(--cream-deep)] px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                                      {code}
-                                    </code>
-                                  </p>
-                                )}
+                                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                  {code && (
+                                    <span>
+                                      Código Sabesp:{" "}
+                                      <code className="rounded bg-[color:var(--cream-deep)] px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                                        {code}
+                                      </code>
+                                    </span>
+                                  )}
+                                  <a
+                                    href={getStreetMapUrl(
+                                      r.ponto_de_coleta,
+                                      r.cidade,
+                                    )}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 font-bold text-[color:var(--navy)] hover:underline"
+                                  >
+                                    Ver rua no mapa
+                                    <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                </div>
                               </div>
                             </div>
 
