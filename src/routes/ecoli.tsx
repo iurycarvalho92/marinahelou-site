@@ -5,6 +5,8 @@ import {
   ArrowUpDown,
   Building2,
   Calendar,
+  ChevronDown,
+  ChevronUp,
   Download,
   Droplets,
   ExternalLink,
@@ -432,7 +434,7 @@ function EcoliPage() {
     cityOrderMode === "volume" ? stats.citiesByVolume : stats.citiesAlpha;
   const visibleCityPills = showAllCitiesPills
     ? displayedCitiesList
-    : displayedCitiesList.slice(0, 24);
+    : displayedCitiesList.slice(0, 54);
 
   return (
     <>
@@ -1226,19 +1228,29 @@ function EcoliPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllCitiesPills((v) => !v)}
-                    className="text-xs font-bold text-[color:var(--olive)] underline hover:text-[color:var(--olive-deep)]"
-                  >
-                    {showAllCitiesPills
-                      ? "Mostrar menos cidades"
-                      : `Ver todas as ${stats.totalCities} cidades (+${
-                          displayedCitiesList.length - visibleCityPills.length
-                        })`}
-                  </button>
-                  <span className="text-xs text-muted-foreground">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+                  {displayedCitiesList.length > 54 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllCitiesPills((v) => !v)}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--olive)] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[color:var(--olive-deep)]"
+                    >
+                      {showAllCitiesPills ? (
+                        <>
+                          <ChevronUp className="h-4 w-4" />
+                          Mostrar apenas as 54 primeiras cidades
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-4 w-4" />
+                          Ver todas as {stats.totalCities} cidades (+
+                          {displayedCitiesList.length - visibleCityPills.length}{" "}
+                          municípios)
+                        </>
+                      )}
+                    </button>
+                  )}
+                  <span className="text-xs font-medium text-muted-foreground">
                     {activeTab === "vigilancia"
                       ? "72 cidades inéditas + 18 que já apareciam na Sabesp"
                       : activeTab === "todas"

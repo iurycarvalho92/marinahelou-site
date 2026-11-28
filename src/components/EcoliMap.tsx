@@ -3,11 +3,13 @@ import {
   ArrowLeft,
   Building2,
   Calendar,
+  ChevronDown,
   ExternalLink,
   GraduationCap,
   MapPin,
   Navigation,
   Repeat,
+  Search,
   Sparkles,
   X,
 } from "lucide-react";
@@ -59,6 +61,19 @@ export function buildGoogleMapsSearchUrl(ponto: string, cidade: string): string 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
+function normalizeCitySearch(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+const ptCityCollator = new Intl.Collator("pt-BR", {
+  numeric: true,
+  sensitivity: "base",
+});
+
 export function EcoliMap({
   records,
   selectedCity,
@@ -67,6 +82,13 @@ export function EcoliMap({
 }: EcoliMapProps) {
   const [focusedRecordId, setFocusedRecordId] = useState<string | null>(null);
   const [showAllPointsMode, setShowAllPointsMode] = useState(false);
+
+  // Estado da busca com autopreenchimento de cidades no mapa
+  const [cityQuery, setCityQuery] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const comboboxWrapperRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   const citiesOnMap = useMemo<CityMapSummary[]>(() => {
     const byCity = new Map<string, CityMapSummary>();
@@ -97,6 +119,57 @@ export function EcoliMap({
     return Array.from(byCity.values()).sort((a, b) => a.count - b.count);
   }, [records]);
 
+  // Lista de sugestões de cidades ordenada (prioriza cidades que começam com o termo digitado, depois contém)
+  const matchingCities = useMemo(() => {
+    const q = normalizeCitySearch(cityQuery);
+    const allSorted = [...citiesOnMap].sort(
+      (a, b) =>
+        b.count - a.count || ptCityCollator.compare(a.cidade, b.cidade),
+    );
+    if (!q) return allSorted;
+
+    const startsWith: CityMapSummary[] = [];
+    const contains: CityMapSummary[] = [];
+    for (const c of allSorted) {
+      const normName = normalizeCitySearch(c.cidade);
+      if (normName.startsWith(q)) {
+        startsWith.push(c);
+      } else if (normName.includes(q)) {
+        contains.push(c);
+      }
+    }
+    return [...startsWith, ...contains];
+  }, [citiesOnMap, cityQuery]);
+
+  // Fecha o dropdown ao clicar fora
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        comboboxWrapperRef.current &&
+        !comboboxWrapperRef.current.contains(e.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Sincroniza o texto do campo quando selectedCity muda externamente
+  useEffect(() => {
+    if (selectedCity === "todas") {
+      setCityQuery("");
+    } else {
+      setCityQuery(selectedCity);
+    }
+  }, [selectedCity]);
+
+  function handleSelectCityFromAutocomplete(cidade: string) {
+    onSelectCity(cidade);
+    setCityQuery(cidade);
+    setIsDropdownOpen(false);
+  }
+
   const activeCityData = useMemo(() => {
     const defaultHighlight =
       datasetMode === "vigilancia" ? "Iperó" : "São Paulo";
@@ -119,55 +192,214 @@ export function EcoliMap({
 
   return (
     <div className="card-soft overflow-hidden">
-      {/* Cabeçalho do mapa */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-[color:var(--cream-deep)]/65 px-5 py-4 md:px-7">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--brick)]">
-            Mapa interativo navegável ·{" "}
-            {selectedCity !== "todas"
-              ? `${activeCityData?.records.length ?? 0} ponto(s) geolocalizado(s) em ${selectedCity}`
-              : `${records.length} registros em ${citiesOnMap.length} cidades`}
-          </span>
-          <h2 className="mt-0.5 text-2xl md:text-3xl">
+      {/* Cabeçalho do mapa + Busca com Autopreenchimento de Cidades */}
+      <div className="border-b border-border bg-[color:var(--cream-deep)]/65 px-5 py-4 md:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--brick)]">
+              Mapa interativo navegável ·{" "}
+              {selectedCity !== "todas"
+                ? `${activeCityData?.records.length ?? 0} ponto(s) geolocalizado(s) em ${selectedCity}`
+                : `${records.length} registros em ${citiesOnMap.length} cidades`}
+            </span>
+            <h2 className="mt-0.5 text-2xl md:text-3xl">
+              {selectedCity !== "todas" ? (
+                <>
+                  Pontos de coleta geolocalizados em <em>{selectedCity}</em>
+                </>
+              ) : (
+                <>
+                  Busque ou clique em uma cidade para ver os{" "}
+                  <em>pontos de coleta</em>
+                </>
+              )}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
             {selectedCity !== "todas" ? (
-              <>
-                Pontos de coleta geolocalizados em <em>{selectedCity}</em>
-              </>
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectCity("todas");
+                  setCityQuery("");
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--navy)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Voltar ao mapa de todas as cidades ({citiesOnMap.length})
+              </button>
             ) : (
-              <>
-                Clique em uma cidade para abrir os <em>pontos de coleta</em> no
-                mapa
-              </>
+              <button
+                type="button"
+                onClick={() => setShowAllPointsMode((v) => !v)}
+                aria-pressed={showAllPointsMode}
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
+                  showAllPointsMode
+                    ? "border-[color:var(--olive)] bg-[color:var(--olive)] text-white"
+                    : "border-border bg-white text-foreground hover:bg-[color:var(--cream)]"
+                }`}
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                {showAllPointsMode
+                  ? "Agrupar novamente por cidade"
+                  : `Mostrar todos os ${records.length} pontos de uma vez`}
+              </button>
             )}
-          </h2>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {selectedCity !== "todas" ? (
-            <button
-              type="button"
-              onClick={() => onSelectCity("todas")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--navy)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95"
+        {/* Barra de busca com autopreenchimento de cidades sempre presente no mapa */}
+        <div
+          ref={comboboxWrapperRef}
+          className="relative mt-4 max-w-xl"
+        >
+          <label
+            htmlFor="map-city-autocomplete"
+            className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--olive-deep)]"
+          >
+            Buscar cidade no mapa ({citiesOnMap.length} municípios disponíveis)
+          </label>
+          <div className="relative mt-1">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              ref={inputRef}
+              id="map-city-autocomplete"
+              type="text"
+              role="combobox"
+              aria-expanded={isDropdownOpen}
+              aria-autocomplete="list"
+              aria-controls="map-city-listbox"
+              autoComplete="off"
+              value={cityQuery}
+              placeholder="Digite o nome da cidade para aproximar no mapa (ex.: São Paulo, Iperó, Guarulhos, Santos...)"
+              onFocus={() => {
+                setIsDropdownOpen(true);
+                setHighlightedIndex(0);
+              }}
+              onChange={(e) => {
+                setCityQuery(e.target.value);
+                setIsDropdownOpen(true);
+                setHighlightedIndex(0);
+                if (e.target.value.trim() === "" && selectedCity !== "todas") {
+                  onSelectCity("todas");
+                }
+              }}
+              onKeyDown={(e) => {
+                if (!isDropdownOpen && (e.key === "ArrowDown" || e.key === "Enter")) {
+                  setIsDropdownOpen(true);
+                  return;
+                }
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setHighlightedIndex((prev) =>
+                    Math.min(prev + 1, Math.max(matchingCities.length - 1, 0)),
+                  );
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setHighlightedIndex((prev) => Math.max(prev - 1, 0));
+                } else if (e.key === "Enter") {
+                  e.preventDefault();
+                  const chosen = matchingCities[highlightedIndex];
+                  if (chosen) {
+                    handleSelectCityFromAutocomplete(chosen.cidade);
+                  }
+                } else if (e.key === "Escape") {
+                  setIsDropdownOpen(false);
+                }
+              }}
+              className="w-full rounded-xl border border-border bg-white py-2.5 pl-10 pr-20 text-sm font-medium text-foreground shadow-2xs placeholder:font-normal placeholder:text-muted-foreground focus:border-[color:var(--olive)] focus:outline-none focus:ring-2 focus:ring-[color:var(--olive)]/20"
+            />
+            <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+              {(cityQuery || selectedCity !== "todas") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCityQuery("");
+                    onSelectCity("todas");
+                    setIsDropdownOpen(false);
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Limpar cidade selecionada"
+                  className="rounded-full p-1 text-muted-foreground hover:bg-[color:var(--cream-deep)] hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsDropdownOpen((v) => !v)}
+                aria-label="Abrir lista de cidades"
+                className="rounded-lg p-1 text-muted-foreground hover:bg-[color:var(--cream-deep)] hover:text-foreground"
+              >
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    isDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Lista suspensa de autopreenchimento */}
+          {isDropdownOpen && (
+            <ul
+              id="map-city-listbox"
+              role="listbox"
+              aria-label="Sugestões de cidades"
+              className="absolute left-0 right-0 z-[1000] mt-1.5 max-h-72 overflow-y-auto rounded-xl border border-border bg-white p-1.5 shadow-lg"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Voltar ao mapa de todas as cidades ({citiesOnMap.length})
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowAllPointsMode((v) => !v)}
-              aria-pressed={showAllPointsMode}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
-                showAllPointsMode
-                  ? "border-[color:var(--olive)] bg-[color:var(--olive)] text-white"
-                  : "border-border bg-white text-foreground hover:bg-[color:var(--cream)]"
-              }`}
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              {showAllPointsMode
-                ? "Agrupar novamente por cidade"
-                : `Mostrar todos os ${records.length} pontos de uma vez`}
-            </button>
+              {matchingCities.length === 0 ? (
+                <li className="px-3.5 py-3 text-xs text-muted-foreground">
+                  Nenhuma cidade encontrada nesta aba para &ldquo;{cityQuery}
+                  &rdquo;.
+                </li>
+              ) : (
+                matchingCities.map((c, idx) => {
+                  const isHighlighted = idx === highlightedIndex;
+                  const isCurrent = selectedCity === c.cidade;
+                  return (
+                    <li
+                      key={c.cidade}
+                      role="option"
+                      aria-selected={isCurrent}
+                      onMouseEnter={() => setHighlightedIndex(idx)}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        handleSelectCityFromAutocomplete(c.cidade);
+                      }}
+                      className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs transition-colors ${
+                        isHighlighted
+                          ? "bg-[color:var(--cream-deep)] text-foreground"
+                          : isCurrent
+                            ? "bg-[color:var(--wine)]/10 font-bold text-[color:var(--wine)]"
+                            : "text-foreground hover:bg-[color:var(--cream)]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[color:var(--olive)]" />
+                        <span className="font-semibold">{c.cidade}</span>
+                        {c.schools > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded bg-[color:var(--terracotta)]/15 px-1.5 py-0.5 text-[10px] font-bold text-[color:var(--terracotta)]">
+                            <GraduationCap className="h-3 w-3" />
+                            Escola/creche
+                          </span>
+                        )}
+                        {datasetMode !== "sabesp" && c.isNewVigilanciaCity && (
+                          <span className="rounded bg-[color:var(--navy)]/12 px-1.5 py-0.5 text-[10px] font-bold text-[color:var(--navy)]">
+                            Fora das 68
+                          </span>
+                        )}
+                      </div>
+
+                      <span className="shrink-0 rounded-full bg-[color:var(--olive)]/12 px-2 py-0.5 text-[11px] font-bold text-[color:var(--olive-deep)]">
+                        {c.count} {c.count === 1 ? "ponto" : "registros"}
+                      </span>
+                    </li>
+                  );
+                })
+              )}
+            </ul>
           )}
         </div>
       </div>
